@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import CaseStudyContent from '../components/CaseStudyContent.astro';
+import { fixtureProjects, marker } from './page-fixtures.ts';
+import { portfolioNavigation } from '../lib/portfolio.ts';
+import '../styles/pages.css';
+import './page-preview.css';
+const sections = ['Engineering problem','Objectives','System architecture','Hardware and software','Implementation','Control and software algorithms','Individual contributions','Engineering challenges','Testing and validation','Results','Limitations','Future improvements'];
+const headings = sections.map(text => ({ depth: 2, slug: text.toLowerCase().replaceAll(' ','-'), text }));
+---
+<BaseLayout title="Case study — illustrative preview" brand="Portfolio" navigation={portfolioNavigation('/projects/')} footerNote="Illustrative UI fixtures only"><p slot="notice" class="preview-notice">Development case study · Illustrative fixture only</p><Container><div data-page-fixture={marker}><CaseStudyContent project={fixtureProjects[0]!} headings={headings}>{headings.map(h => <section><h2 id={h.slug}>{h.text}</h2><p>Illustrative case-study section used to verify reading structure, navigation and optional content. No engineering implementation or result is claimed.</p></section>)}</CaseStudyContent></div></Container></BaseLayout>

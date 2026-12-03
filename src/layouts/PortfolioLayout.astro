@@ -1,0 +1,14 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { publicProfile } from '../lib/production-profile.ts';
+import { portfolioNavigation } from '../lib/portfolio.ts';
+import '../styles/pages.css';
+import '../styles/case-evidence.css';
+interface Props { title: string; description: string; current?: string; image?: string; notFound?: boolean; }
+const { title, description, image, notFound, current = '' } = Astro.props;
+const identity = publicProfile?.displayName ?? 'Engineering Portfolio';
+---
+<BaseLayout title={title + ' — ' + identity} description={description} brand={publicProfile?.brand ?? 'Portfolio'} navigation={portfolioNavigation(current)} publicContent={!!publicProfile} notFound={notFound} image={image ?? publicProfile?.image?.path} footerNote={publicProfile ? identity + ' · Engineering Portfolio' : 'Engineering Portfolio'}>
+  <slot />
+  {publicProfile && <script>import '../lib/language-client.ts';</script>}
+</BaseLayout>

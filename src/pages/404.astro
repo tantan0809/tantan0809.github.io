@@ -1,0 +1,6 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+---
+<PortfolioLayout notFound title="Page not found" description="This page could not be found. Return to the portfolio or browse projects."><Container class="page-shell not-found"><h1>Page not found.</h1><p class="muted">Error 404</p><p>The address may have changed, or this page has not been published.</p><div class="hero-actions"><Button href="/">Back to home</Button><Button href="/projects/" variant="secondary">Browse projects</Button></div></Container></PortfolioLayout>

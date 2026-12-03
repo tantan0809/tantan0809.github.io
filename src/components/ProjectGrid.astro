@@ -1,0 +1,8 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import EmptyState from './EmptyState.astro';
+import type { ProjectCardData } from '../lib/ui.ts';
+interface Props { projects: ProjectCardData[]; emptyTitle?: string; emptyDescription?: string; }
+const { projects, emptyTitle = 'No projects published', emptyDescription } = Astro.props;
+---
+{projects.length ? <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div> : <EmptyState title={emptyTitle} description={emptyDescription} />}

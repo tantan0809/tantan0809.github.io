@@ -1,0 +1,5 @@
+---
+interface Props { role: string; organization?: string; period?: string; description?: string; contributions?: string[]; }
+const { role, organization, period, description, contributions = [] } = Astro.props;
+---
+<article class="experience-item"><div class="experience-heading"><div><h3>{role}</h3>{organization && <p class="organization">{organization}</p>}</div>{period && <p class="experience-period">{period}</p>}</div>{description && <p>{description}</p>}{contributions.length > 0 && <ul>{contributions.map(item => <li>{item}</li>)}</ul>}</article>

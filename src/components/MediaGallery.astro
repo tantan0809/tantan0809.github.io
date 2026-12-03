@@ -1,0 +1,10 @@
+---
+import EmptyState from './EmptyState.astro';
+import { localMedia } from '../lib/ui.ts';
+import type { MediaItem } from '../lib/ui.ts';
+interface Props { items?: MediaItem[]; fullSizeLinks?: boolean; }
+const { items = [], fullSizeLinks = false } = Astro.props;
+---
+{items.length ? <div class="media-gallery">{items.map(item => <figure><img src={localMedia(item.src)} alt={item.alt} loading="lazy" width="800" height="450" />{(item.caption || fullSizeLinks) && <figcaption>{item.caption && <span>{item.caption}</span>}{fullSizeLinks && <a class="full-size-link" href={localMedia(item.src)} aria-label={'Open full-size image: ' + item.alt}>Open full-size image</a>}</figcaption>}</figure>)}</div> : <EmptyState title="No media supplied" description="The gallery stays useful without an image." compact />}
+
+<style>.full-size-link{display:block;min-height:2.75rem;padding-block:.5rem}</style>

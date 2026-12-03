@@ -1,0 +1,15 @@
+{
+  "purpose": "Development-only component fixtures, not owner project evidence",
+  "files": [
+    {
+      "file": "motion-fixture.webm",
+      "kind": "synthetic-ui-fixture",
+      "sha256": "c436058a6078b471faf83bff89ae1ad9abf22f67017621f573b034a8ec4d2af3"
+    },
+    {
+      "file": "component-diagram.svg",
+      "kind": "synthetic-ui-fixture",
+      "sha256": "4a3c11732a9b685d3471732b8174cbe18bc2f813bc80c7175265aed8dd32896d"
+    }
+  ]
+}

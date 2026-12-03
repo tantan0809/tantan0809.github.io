@@ -1,0 +1,9 @@
+---
+import type { PublicProfile } from '../lib/profile-schema.ts';
+import { withBase } from '../lib/paths.ts';
+
+interface Props { files?: PublicProfile['cvDownloads']; }
+const { files = [] } = Astro.props;
+const labels = { en: 'Download CV — English', vi: 'Download CV — Vietnamese' };
+---
+{files.map(file => <a class="button button-secondary" href={withBase(file.path.slice(1), import.meta.env.BASE_URL)} download={file.path.split('/').at(-1)}>{labels[file.language]}</a>)}

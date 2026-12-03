@@ -1,0 +1,6 @@
+---
+import Container from './Container.astro';
+interface Props { title: string; note?: string; }
+const { title, note } = Astro.props;
+---
+<footer class="site-footer"><Container class="footer-inner"><p>{title}</p>{note && <p class="muted">{note}</p>}<a href="#main">Back to top</a></Container></footer>

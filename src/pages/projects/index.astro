@@ -1,0 +1,8 @@
+---
+import { getPublicProjects } from '../../lib/production-projects.ts';
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Container from '../../components/Container.astro';
+import ProjectIndex from '../../components/ProjectIndex.astro';
+const projects = await getPublicProjects();
+---
+<PortfolioLayout title="Projects" description="Engineering case studies, technology choices, individual contributions and validation." current="/projects/"><Container class="page-shell"><header class="page-intro projects-intro"><h1>Projects</h1><p>Engineering projects and coursework, including completed work and ongoing development.</p></header><ProjectIndex projects={projects.map(p => ({ ...p.data, ...p.data.presentation }))} /></Container></PortfolioLayout>

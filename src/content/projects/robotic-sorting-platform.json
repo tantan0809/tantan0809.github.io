@@ -1,0 +1,132 @@
+{
+  "projectId": "ROB-02",
+  "routeId": "robotic-sorting-platform",
+  "title": "4-DOF Robotic Sorting Platform",
+  "summary": "An ESP32-based robot-and-conveyor prototype with a C# desktop control interface. Individual robot axes tested, kinematic validation and box detection are ongoing.",
+  "engineeringCategory": "robotics",
+  "projectType": "personal",
+  "developmentStatus": "in-development",
+  "individualRole": "Robot hardware and software developer",
+  "technologyStack": [
+    "ESP32",
+    "C++",
+    "C#",
+    "AccelStepper",
+    "ESP32Servo",
+    "Serial"
+  ],
+  "featured": true,
+  "approvedMedia": [
+    {
+      "path": "/media/sorting-station-photo.png",
+      "alt": "Assembled robotic arm, conveyor and control hardware.",
+      "kind": "image"
+    },
+    {
+      "path": "/media/sorting-motion-demo-20-36.mp4",
+      "alt": "Robot motion demonstration on the physical prototype.",
+      "kind": "video"
+    },
+    {
+      "path": "/media/sorting-motion-poster.jpg",
+      "alt": "Physical robotic sorting prototype in its test area.",
+      "kind": "image"
+    },
+    {
+      "path": "/media/sorting-solidworks-model.png",
+      "alt": "SolidWorks model of the 4-DOF robotic arm.",
+      "kind": "image"
+    },
+    {
+      "path": "/media/sorting-layout-pa03.png",
+      "alt": "PA03 2D layout drawing of the robot sorting station.",
+      "kind": "image"
+    }
+  ],
+  "presentation": {
+    "coverImage": {
+      "framing": "contain",
+      "path": "/media/sorting-station-photo.png",
+      "alt": "Assembled robotic arm, conveyor and control hardware."
+    },
+    "facts": [
+      {
+        "label": "Hardware",
+        "value": "Assembled prototype"
+      },
+      {
+        "label": "Current work",
+        "value": "Kinematics and box detection"
+      },
+      {
+        "label": "Next stage",
+        "value": "Integrated sorting"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Project overview",
+        "paragraphs": [
+          "I am developing a robotic sorting station that connects a C# desktop application with an ESP32-controlled robot and conveyor. I have assembled the hardware and tested individual robot axes and the conveyor. I am currently validating the forward and inverse kinematics and developing box detection."
+        ]
+      },
+      {
+        "title": "Individual contribution",
+        "paragraphs": [
+          "I developed the C# desktop application, ESP32 firmware and serial communication, and completed the mechanical work and hardware assembly."
+        ]
+      },
+      {
+        "title": "Control architecture",
+        "diagram": "sorting",
+        "paragraphs": [
+          "I designed the system around manual control through a C# application and an ESP32. I am also developing the vision workflow for automatic sorting."
+        ]
+      },
+      {
+        "title": "Technical implementation",
+        "bullets": [
+          "I implemented controller mapping, axis jogging, travel limits and manual origin confirmation in the C# application.",
+          "I programmed the ESP32 to control stepper motion with AccelStepper, drive the servos and adjust conveyor PWM.",
+          "I added a 300 ms heartbeat watchdog that stops and locks the controller if communication is lost."
+        ]
+      },
+      {
+        "title": "Engineering challenges",
+        "paragraphs": [
+          "I addressed the shared ESP32 timer resources by using the ESP32Servo allocator for both 50 Hz servo signals and the 10 kHz conveyor output.",
+          "I also handled held-button inputs during stop and origin-release transitions to prevent unintended restarts, and covered these command and state transitions with software tests."
+        ]
+      },
+      {
+        "title": "Prototype demonstration",
+        "videos": [
+          {
+            "src": "/media/sorting-motion-demo-20-36.mp4",
+            "poster": "/media/sorting-motion-poster.jpg",
+            "title": "Robot motion demonstration",
+            "description": "Testing the physical robotic arm and station.",
+            "portrait": true
+          }
+        ]
+      },
+      {
+        "title": "SolidWorks model",
+        "media": "/media/sorting-solidworks-model.png",
+        "caption": "SolidWorks model of the robotic arm"
+      },
+      {
+        "title": "Current status and next steps",
+        "media": "/media/sorting-layout-pa03.png",
+        "caption": "PA03 station layout",
+        "paragraphs": [
+          "I have assembled the station and tested the robot axes and conveyor individually. The station layout drawing shows how the robot, conveyor and control hardware fit together.",
+          "I am validating the kinematics and developing box detection. Next, I plan to integrate camera-guided tracking, test a complete sorting cycle and add closed-loop conveyor speed control using the currently disabled encoder."
+        ]
+      }
+    ],
+    "hero": "/media/sorting-station-photo.png",
+    "heroCaption": "Robotic sorting station prototype"
+  },
+  "publicationEligibility": "approved"
+}

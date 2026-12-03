@@ -1,0 +1,6 @@
+---
+interface Props { title: string; description?: string; id?: string; level?: 2 | 3; }
+const { title, description, id, level = 2 } = Astro.props;
+const Tag = level === 2 ? 'h2' : 'h3';
+---
+<div class="section-heading"><Tag id={id} tabindex={id ? '-1' : undefined}>{title}</Tag>{description && <p>{description}</p>}<slot /></div>

@@ -1,0 +1,22 @@
+---
+import TechTag from './TechTag.astro';
+import ProjectStatus from './ProjectStatus.astro';
+import Icon from './Icon.astro';
+import { uiHref, localMedia } from '../lib/ui.ts';
+import type { ProjectCardData } from '../lib/ui.ts';
+interface Props { project: ProjectCardData; }
+const { project } = Astro.props;
+const href = uiHref(project.detailHref, import.meta.env.BASE_URL);
+---
+<article class="project-card">
+  <div class="project-media">
+    {project.image ? <img src={localMedia(project.image.src)} alt={project.image.alt} data-framing={project.image.framing} loading="lazy" width="800" height="450" /> : <div class="media-fallback"><Icon name="image" /><span>Cover image pending</span></div>}
+  </div>
+  <div class="project-body">
+    <h3>{href ? <a href={href}>{project.title}</a> : project.title}</h3>
+    <div class="project-meta">{project.category && <span>{project.category}</span>}{project.status && <ProjectStatus status={project.status} label={project.statusLabel} />}</div>
+    <p>{project.summary}</p>
+    {project.technologies?.length ? <ul class="tag-list" aria-label="Technologies">{project.technologies.map(label => <li><TechTag label={label} /></li>)}</ul> : null}
+    {href && <a class="card-detail" href={href} aria-label={'Read case study: ' + project.title}>Read case study</a>}
+  </div>
+</article>

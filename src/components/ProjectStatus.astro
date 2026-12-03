@@ -1,0 +1,7 @@
+---
+import type { PublicProject } from '../lib/project-schema.ts';
+interface Props { status: PublicProject['developmentStatus']; label?: string; }
+const { status, label } = Astro.props;
+const labels = { completed: 'Completed', 'completed-evaluation': 'Evaluated', 'in-development': 'In development', unconfirmed: 'Status pending' };
+---
+<span class:list={['project-status', 'status-' + status]}>{label ?? labels[status]}</span>

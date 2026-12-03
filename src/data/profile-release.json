@@ -1,0 +1,157 @@
+{
+  "publicationEligibility": "approved",
+  "profile": {
+    "displayName": "Bui Duc Tan",
+    "brand": "BDT",
+    "image": {
+      "path": "/media/bui-duc-tan-robotics.png",
+      "alt": "Bui Duc Tan with an ABB collaborative robot."
+    },
+    "professionalTitle": "Control & Automation Engineering",
+    "tagline": "Where software meets the physical.",
+    "biography": [
+      "Final-year engineering student at HCM-UTE and Technical Intern at ABB Robotics Vietnam.",
+      "My interests connect industrial robotics, embedded control, computer vision and automation."
+    ],
+    "expertise": [
+      {
+        "title": "Industrial Robotics",
+        "technologies": [
+          "ABB RobotStudio",
+          "RAPID",
+          "PickMaster"
+        ]
+      },
+      {
+        "title": "Embedded Systems & IoT",
+        "technologies": [
+          "C/C++",
+          "ESP32",
+          "Arduino Mega 2560",
+          "Raspberry Pi"
+        ]
+      },
+      {
+        "title": "Computer Vision & AI",
+        "technologies": [
+          "Python",
+          "OpenCV",
+          "YOLO",
+          "MediaPipe",
+          "DeepSORT"
+        ]
+      },
+      {
+        "title": "Control Engineering",
+        "technologies": [
+          "PID",
+          "MATLAB",
+          "Siemens",
+          "Mitsubishi"
+        ]
+      },
+      {
+        "title": "Software Development",
+        "technologies": [
+          "Python",
+          "C/C++",
+          "GitHub",
+          "C#",
+          "ROS 2"
+        ]
+      },
+      {
+        "title": "Mechanical Design",
+        "technologies": [
+          "SolidWorks",
+          "AutoCAD",
+          "Proteus",
+          "MATLAB",
+          "Simulink"
+        ]
+      }
+    ],
+    "experience": [
+      {
+        "role": "Technical Intern",
+        "organization": "ABB Robotics Vietnam",
+        "period": "Jul 2026 – Present",
+        "kind": "professional",
+        "description": "Robot programming, simulation and debugging using ABB RobotStudio and RAPID.",
+        "contributions": [
+          "Configured motion programs, tools, work objects and I/O.",
+          "Worked with pick-and-place and conveyor-based application simulation."
+        ]
+      },
+      {
+        "role": "Manufacturing Technician",
+        "organization": "AP Tech JT JSC",
+        "period": "Jun 2025 – May 2026",
+        "kind": "professional",
+        "description": "Operated and monitored CNC laser cutting and plastic injection molding equipment.",
+        "contributions": [
+          "Followed SOPs, 5S practices and occupational safety requirements.",
+          "Assisted with equipment inspection, troubleshooting and product quality control."
+        ]
+      },
+      {
+        "role": "Laboratory Member",
+        "organization": "Intelligent Systems Laboratory, HCM-UTE",
+        "period": "Feb 2025 – Jul 2026",
+        "kind": "laboratory",
+        "description": "Participated in research involving ROS 2, computer vision and real-time robotics on Raspberry Pi."
+      }
+    ],
+    "education": [
+      {
+        "title": "Automation and Control Engineering",
+        "institution": "HCM-UTE",
+        "period": "Expected graduation: July 2027"
+      }
+    ],
+    "interests": [
+      "Mobile robotics",
+      "Embedded control",
+      "Computer vision",
+      "Industrial automation"
+    ],
+    "achievements": [
+      {
+        "title": "Medical Image Classification Challenge 2026",
+        "kind": "competition",
+        "context": "Consolation Prize"
+      },
+      {
+        "title": "Yaskawa Robotics and Motion Challenge 2026",
+        "kind": "competition",
+        "context": "Top 10"
+      },
+      {
+        "title": "GIC — Robotics Development Kit",
+        "kind": "competition",
+        "context": "Top 70"
+      }
+    ],
+    "links": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/tantan0809"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/tan-bui-duc-887579209/"
+      }
+    ],
+    "cvDownloads": [
+      {
+        "language": "en",
+        "path": "/media/BuiDucTan_CV_EN.pdf"
+      },
+      {
+        "language": "vi",
+        "path": "/media/BuiDucTan_CV_VI.pdf"
+      }
+    ],
+    "email": "tanbuiduc7@gmail.com"
+  }
+}

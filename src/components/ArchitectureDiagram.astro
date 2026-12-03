@@ -1,0 +1,14 @@
+---
+interface Props {kind:string;}
+const {kind}=Astro.props;
+const amr=[['Orbbec Astra Pro','RGB + depth'],['Laptop (Python)','YOLO11n · DeepSORT · MediaPipe'],['Serial Communication','Motion and fall state'],['Arduino Mega 2560','Motor-control firmware'],['BTS7960 drivers','Differential-drive motors']];
+const sorting=[['Xbox controller','Manual operator input'],['C# desktop application','Input mapping and protocol'],['Serial link','Commands and heartbeat'],['ESP32 firmware','Motion and PWM control'],['Actuators','Stepper axes · servos · conveyor']];
+const nodes=kind==='amr'?amr:sorting;
+---
+{kind==='amr' ? <figure class="architecture-figure" aria-label="Assistive robot system architecture">
+ <ol class="architecture-path">{nodes.map(([title,detail])=><li><strong>{title}</strong><span>{detail}</span></li>)}</ol>
+ <figcaption>Assistive Mobile Robot — System Architecture</figcaption>
+</figure> : <figure class="sorting-flow" aria-label="Sorting platform control architecture">
+ <div class="flow-track"><h3>Manual control</h3><ol class="flow-steps"><li><strong>Xbox controller</strong><span>Operator input</span></li><li><strong>C# application</strong><span>Translates input into commands</span></li><li><strong>Serial connection</strong><span>Sends commands to the ESP32</span></li><li><strong>ESP32</strong><span>Controls the robot axes, gripper and conveyor</span></li></ol></div>
+ <div class="flow-vision"><h3>Vision integration <span>In development</span></h3><p>RGB-D camera, box detection and tracking will be integrated into the automatic sorting workflow.</p></div>
+</figure>}

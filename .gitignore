@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.test-output/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+.tools/
+.vscode/
+project-data/
+planning/
+design-references/
+
+# Local design decisions and review captures
+.impeccable/

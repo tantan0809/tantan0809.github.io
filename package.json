@@ -1,0 +1,37 @@
+{
+  "name": "engineering-portfolio",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.23.0 <25",
+    "npm": ">=11.21.3 <12"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "check": "astro check",
+    "build": "node scripts/build.ts",
+    "preview": "astro preview --host 127.0.0.1",
+    "test": "node --test tests/content.test.ts tests/paths.test.ts tests/dependency-policy.test.ts tests/ui.test.ts tests/pages.test.ts",
+    "test:compiler": "node scripts/test-compiler.ts",
+    "verify:content": "node scripts/verify-content.ts",
+    "verify:source": "node scripts/verify-source.ts",
+    "verify:build": "node scripts/verify-build.ts",
+    "verify": "node scripts/verify.ts",
+    "verify:dependencies": "node scripts/verify-dependencies.ts",
+    "verify:audit": "npm audit"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.1.6",
+    "astro": "7.4.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "24.19.4",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "yaml": "2.9.1"
+  }
+}

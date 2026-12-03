@@ -1,0 +1,11 @@
+---
+import {withBase} from '../lib/paths.ts';
+import {localMedia} from '../lib/ui.ts';
+interface Props {path:string;alt:string;caption?:string;lead?:boolean;portrait?:boolean;}
+const {path,alt,caption=alt,lead=false,portrait=false}=Astro.props;
+const src=localMedia(withBase(path.slice(1),import.meta.env.BASE_URL));
+---
+<figure class:list={['evidence-figure',{'case-lead-image':lead}]}>
+ <div class:list={['evidence-image',{'portrait-frame':portrait}]}><img src={src} alt={alt} loading={lead?'eager':'lazy'} width={portrait?1920:800} height={portrait?1080:600}/></div>
+ <figcaption><span>{caption}</span>{!lead&&<a class="full-size-link" href={src} aria-label={'Open full-size image: '+alt}>Open full-size image</a>}</figcaption>
+</figure>

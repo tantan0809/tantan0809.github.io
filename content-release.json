@@ -1,0 +1,241 @@
+{
+  "phase": "release",
+  "projects": [
+    {
+      "projectId": "ROB-01",
+      "routeId": "assistive-mobile-robot",
+      "sha256": "d2979079b75968611c34729120174195070d088a03a6770071568f4a24160a56",
+      "media": [
+        {
+          "path": "/media/amr-fall-cover.jpg",
+          "sha256": "606982bc2974a1b325fb0f15c71fd71e0dcdb0641662a25b2b6518a3ba12e4e2"
+        },
+        {
+          "path": "/media/amr-following-cover.png",
+          "sha256": "184ffbece57b1b9a8b9359e01afc80472d9b3a724f64226d0ec2f41e37dbe167"
+        },
+        {
+          "path": "/media/amr-obstacle-1_2x.mp4",
+          "sha256": "35d99a3e57b38f0cd3a4f7f4ae6c45907361794458583d9acae995da6c2d2dac"
+        },
+        {
+          "path": "/media/amr-obstacle-poster.jpg",
+          "sha256": "3ebd853ff0fcbbdd0ff4057c47e5ddd60d0e4e411ea7125f72d659a3da4e8b50"
+        },
+        {
+          "path": "/media/amr-fall-lowlight-18s.mp4",
+          "sha256": "650b08d764494a5ef92c9a9d76512fb9e48476aece0636b58ccd17a03b39c9ec"
+        },
+        {
+          "path": "/media/amr-lowlight-poster.jpg",
+          "sha256": "7385d7598f66b851233ceb7974cab3316b764ac6da0f4ef6928cd6f47ae184a1"
+        },
+        {
+          "path": "/media/amr-cad.png",
+          "sha256": "35462bbef7027b563dfd69eff80be57a2e529a922e16429c438fdf6a539883eb"
+        },
+        {
+          "path": "/media/amr-prototype.png",
+          "sha256": "76d306c1d09ca616f9246fa389e8ecc90bb738940c2514936c7173d976576bd4"
+        },
+        {
+          "path": "/media/amr-prototype-closeup.png",
+          "sha256": "1b41e67d4eb58de600eaf529652a8e9afd7933f8c02da3b2628cc4fc898bf7cc"
+        },
+        {
+          "path": "/media/amr-research-standee.pdf",
+          "sha256": "76e37b3ac6df43ef571a55dda784e7f51f27b794c93e0782401ca13c9c20812e"
+        },
+        {
+          "path": "/media/amr-standee-preview.png",
+          "sha256": "1cbf56d951898cf65272b8206b21773f6b28bb5ff9c9b77878d1fa71dc5cade2"
+        }
+      ]
+    },
+    {
+      "projectId": "ROB-02",
+      "routeId": "robotic-sorting-platform",
+      "sha256": "5f9c7a3aee1b4a6cb20d127a9263027c9b26409e35b60d2bfec91a6ec2877401",
+      "media": [
+        {
+          "path": "/media/sorting-station-photo.png",
+          "sha256": "618913ccda0c6ef1092e4cc2841b3749dd37ce0815759b24f916641e5d9ee654"
+        },
+        {
+          "path": "/media/sorting-motion-demo-20-36.mp4",
+          "sha256": "80120e5536420e526870970e34ded2acb5b3b17647f16ac0b8c26683473b00fa"
+        },
+        {
+          "path": "/media/sorting-motion-poster.jpg",
+          "sha256": "f629a1f34fe5b1f271f8950c9594cb06cfa0220c4dadfa305b5c1df1fca44077"
+        },
+        {
+          "path": "/media/sorting-solidworks-model.png",
+          "sha256": "cd314da8395a8e19bbd89f40e2e761be6f9c3653d281df9d27128fbb274cec17"
+        },
+        {
+          "path": "/media/sorting-layout-pa03.png",
+          "sha256": "2b8052ef921aaf634f0342e437dd2c9e6d865bfc417923ac7504f801085188b2"
+        }
+      ]
+    },
+    {
+      "projectId": "ROB-03",
+      "routeId": "line-following-robot",
+      "sha256": "889252be6ff58d337c5c783970e8edd9559a0cb18cb2b6d1b5dad66030855a43",
+      "media": [
+        {
+          "path": "/media/line-robot-photo.jpg",
+          "sha256": "4d9e27113553b4cc3b4b55d792a6b510613e581e3a77006aa369fde2e92c0ff0"
+        },
+        {
+          "path": "/media/line-following-demo-1-1x.mp4",
+          "sha256": "cbb36aeffb6e6589454bcb8fe8458e72997cdde1aa2074524bfbca8c65673e04"
+        },
+        {
+          "path": "/media/line-following-poster.jpg",
+          "sha256": "176dee64b779897d413ec4292a9d0f23bff3dd6aef401b57f20c33b03fb4aa04"
+        }
+      ]
+    },
+    {
+      "projectId": "COM-01",
+      "routeId": "medical-image-classification",
+      "sha256": "4db07aa9f9ea5f67e5dad3cac27abe9e273f0971099cd90bb9774f73fc21142c",
+      "media": [
+        {
+          "path": "/media/medical-gradcam-errors.png",
+          "sha256": "227a4d3841c5338db85dcc37d48a8c7e6c04556d95641b955a4155a204fd0dbd"
+        },
+        {
+          "path": "/media/medical-competition.jpg",
+          "sha256": "71f4be6f0ef76d709db2daf623bb2a0847a3c77eb371140e9401a0ea339488d0"
+        },
+        {
+          "path": "/media/medical-workflow.png",
+          "sha256": "029aec7c6a40eb689d3c8c0c2635e7ffea5fd890d14b093a6dbe81fe063c8a17"
+        },
+        {
+          "path": "/media/medical-preprocessing.png",
+          "sha256": "db48fa7cb509439e87c836b9c1ed0324b4d8b838738fa202d7fea142b7968dbc"
+        },
+        {
+          "path": "/media/medical-architecture.png",
+          "sha256": "e41352901b055b544770eda4b46e4d74920dea86e3d84eb384aa3640cfb649f7"
+        },
+        {
+          "path": "/media/medical-validation.png",
+          "sha256": "b909f77fc8d10d8c3147a2398c30ac8fe59cd96eb42af11984dc88b3ec0e9cf3"
+        }
+      ]
+    },
+    {
+      "projectId": "PLC-01",
+      "routeId": "water-tank-pid-control",
+      "sha256": "d64f57811dcefe5f30c6b239b5ba77c5101d8ea66f67535def42e27687a0380d",
+      "media": [
+        {
+          "path": "/media/plc-water-simulation.jpg",
+          "sha256": "933c81813dafdccfb8a35b9530b2a47bf1e701a2181b5d0f3b2b3c2adc6ad02b"
+        },
+        {
+          "path": "/media/plc-water-simulink.jpg",
+          "sha256": "77d68639f1ec443ec7a5838eb3ea8de5c8073dc4200f80854508d633a4e08ce1"
+        },
+        {
+          "path": "/media/plc-water-ladder.jpg",
+          "sha256": "fdc2ddc7329db3340e0941cdcc68079dc50435fa9ce674c0f3ad430ada619eab"
+        },
+        {
+          "path": "/media/plc-water-ladder-setpoint.jpg",
+          "sha256": "155bb570d30df6822d8838bf0e96392f8123d38871a5a4b233b5b7e7a2982b2f"
+        },
+        {
+          "path": "/media/plc-water-ladder-valve.jpg",
+          "sha256": "0748fd0b9d4a2b482009905a649739ad8b9f26978b7722441f71beb17e304d1a"
+        },
+        {
+          "path": "/media/plc-water-ladder-output.jpg",
+          "sha256": "9b098cf9ca3fcfa368a85cab4cc533247b80670b55385aa1809bd06a9ab9717d"
+        },
+        {
+          "path": "/media/plc-water-tia-trend.jpg",
+          "sha256": "434e8f3dea3f18c1e6e121f78f4d3d5111bb065a31472bb3e7c6a0ec40285551"
+        },
+        {
+          "path": "/media/plc-water-tuning-parameters.jpg",
+          "sha256": "72d9973e1d346b04e9f2a4e05dd121835836cf8affde93186e5fe3c8c8eb1316"
+        },
+        {
+          "path": "/media/plc-water-response.jpg",
+          "sha256": "37cd06e9bb46c38b4ed1cf36270b5d29e6ce4616874e21a25c63e50b6345333b"
+        },
+        {
+          "path": "/media/plc-water-rise-time.jpg",
+          "sha256": "6d087d3b95e2b1c9610bb7ed08111f68337494d795a0112495bb54ea7217ae83"
+        },
+        {
+          "path": "/media/plc-water-settling-time.jpg",
+          "sha256": "e9729918ec972cd9783538b4edc8adc8d95477d6e86de3bef2e6c13fbf819bc1"
+        }
+      ]
+    },
+    {
+      "projectId": "PLC-02",
+      "routeId": "plc-motor-speed-control",
+      "sha256": "11cbac3046c90a8cc95e8d7e6c98e7ca7236a1f857268885a8c2951228debe69",
+      "media": [
+        {
+          "path": "/media/plc-motor-hardware.jpg",
+          "sha256": "5c586f4a3b770f50905120e1e993d133e129299410321fd30ccc75ab82f6bbc8"
+        },
+        {
+          "path": "/media/plc-motor-architecture.jpg",
+          "sha256": "6d4dcae8fcce9171d9b4f3b8983565168e3903062c58020bd07c53385410427a"
+        },
+        {
+          "path": "/media/motor-wiring.jpg",
+          "sha256": "bea7a52efa3727da389a5d9a1a23509ff66fc4d0df1fd4caede1215de95cef79"
+        },
+        {
+          "path": "/media/motor-modbus-sequence.jpg",
+          "sha256": "f2d5cb2ae4ecbea54f59ad686ddebe8e105bc208f3b24350c2f5ba8074ead568"
+        },
+        {
+          "path": "/media/plc-motor-hmi.png",
+          "sha256": "6cfcb2bf532801e157d65b5487425ba5a0fbd867de45b687bd865a930aa25550"
+        },
+        {
+          "path": "/media/motor-hmi-trend.png",
+          "sha256": "2cb4dab3d49dc96b3f54673ec1833e33ddda5d46ae7ca43a28f1fc5075f9a52d"
+        },
+        {
+          "path": "/media/motor-pid-trend-1500.png",
+          "sha256": "d6a73ebd4cef0a238d84c3c6da40a7f67befc163bf56b16e14b3f5043a540827"
+        },
+        {
+          "path": "/media/motor-pid-trend-1000.png",
+          "sha256": "ab898ae60877d665568cffdde65ea7c1edf6d6639101170e7351e38a2a5630ef"
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "sha256": "9d0eb0d1d06ac91428ceb32b2f7ee37b0f94901c9b2be2d1c7c6f92f3fe79f87",
+    "media": [
+      {
+        "path": "/media/bui-duc-tan-robotics.png",
+        "sha256": "203eeaa58597f48094a17915874e7031127ff0af92a19a51da26b8e5bb9a12ca"
+      },
+      {
+        "path": "/media/BuiDucTan_CV_EN.pdf",
+        "sha256": "c472f53fc09bbdce64d469b75f2dd558409bb86f49b086446082b3d1581a81cf"
+      },
+      {
+        "path": "/media/BuiDucTan_CV_VI.pdf",
+        "sha256": "5758d39388a51e787aa37ddd49e22bc3cbeb74203a6e6c1b260567a52bc728f2"
+      }
+    ]
+  },
+  "favicon": "f0440200d21cc0d06e5c8c37980fcbba2fb65a90947a27a9f4c62da915b34695"
+}

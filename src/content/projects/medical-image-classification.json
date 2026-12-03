@@ -1,0 +1,139 @@
+{
+  "projectId": "COM-01",
+  "routeId": "medical-image-classification",
+  "title": "Pneumonia Detection from Chest X-rays",
+  "summary": "A chest X-ray classification project using EfficientNet-B0 and DenseNet-121 to distinguish Normal and Pneumonia images.",
+  "engineeringCategory": "computer-vision",
+  "projectType": "competition",
+  "developmentStatus": "completed",
+  "individualRole": "Competition team member",
+  "technologyStack": [
+    "Python",
+    "PyTorch",
+    "OpenCV",
+    "EfficientNet",
+    "DenseNet"
+  ],
+  "featured": true,
+  "approvedMedia": [
+    {
+      "path": "/media/medical-gradcam-errors.png",
+      "kind": "image",
+      "alt": "Grad-CAM visualizations of confident misclassifications."
+    },
+    {
+      "path": "/media/medical-competition.jpg",
+      "kind": "image",
+      "alt": "Medical Image Classification Challenge 2026 poster."
+    },
+    {
+      "path": "/media/medical-workflow.png",
+      "kind": "image",
+      "alt": "Training and inference workflow for the 320 pixel model."
+    },
+    {
+      "path": "/media/medical-preprocessing.png",
+      "kind": "image",
+      "alt": "Original, preprocessed and augmented chest X-ray examples."
+    },
+    {
+      "path": "/media/medical-architecture.png",
+      "kind": "image",
+      "alt": "Architecture of the 320 pixel dual-backbone classification model."
+    },
+    {
+      "path": "/media/medical-validation.png",
+      "kind": "image",
+      "alt": "Saved training, validation, confusion-matrix and ROC plots from the supplied competition notebook."
+    }
+  ],
+  "presentation": {
+    "statusLabel": "Consolation Prize",
+    "coverImage": {
+      "path": "/media/medical-gradcam-errors.png",
+      "alt": "Grad-CAM visualizations of confident misclassifications."
+    },
+    "hero": "/media/medical-competition.jpg",
+    "heroCaption": "Medical Image Classification Challenge 2026",
+    "facts": [
+      {
+        "label": "Context",
+        "value": "Competition research"
+      },
+      {
+        "label": "Role",
+        "value": "Team member"
+      },
+      {
+        "label": "Framework",
+        "value": "PyTorch"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Research overview",
+        "paragraphs": [
+          "For the Medical Image Classification Challenge 2026, I trained a model on chest X-ray images provided by the organizers to classify Normal and Pneumonia cases. Our two-person team received a Consolation Prize."
+        ]
+      },
+      {
+        "title": "Model and data workflow",
+        "figures": [
+          {
+            "path": "/media/medical-workflow.png",
+            "caption": "Training and inference workflow for the model."
+          },
+          {
+            "path": "/media/medical-preprocessing.png",
+            "caption": "Examples of original, preprocessed and augmented images."
+          },
+          {
+            "path": "/media/medical-architecture.png",
+            "caption": "Model architecture combining two backbones, attention augmentation and feature fusion."
+          }
+        ],
+        "paragraphs": [
+          "The preprocessing method crops the background, removes small bright edge markers, normalizes intensity and sharpens grayscale images before resizing them to 320 × 320 pixels. Training augmentation includes rotation, scaling, shifts, horizontal flips, brightness and contrast changes, noise and random erasing.",
+          "The training method uses a PyTorch model combining EfficientNet-B0 and DenseNet-121 with ImageNet weights, spatial attention and feature fusion. Images are resized to 320 × 320; the dataset provided by the organizers is split into 4,108 training images and 1,024 validation images.",
+          "A second training notebook uses 384 × 384 images and five-fold cross-validation, training for up to 40 epochs per fold. It combines the outputs of five trained models for inference.",
+          "A separate inference notebook loads a saved model, preprocesses images at 320 × 320 and exports predictions to CSV. When labels are available, it also calculates classification metrics and plots a confusion matrix and ROC curve."
+        ]
+      },
+      {
+        "title": "Validation on Kaggle",
+        "media": "/media/medical-validation.png",
+        "figures": [
+          {
+            "path": "/media/medical-gradcam-errors.png",
+            "caption": "Grad-CAM for confident misclassifications: the two backbones can focus on different regions, including areas outside the lungs."
+          }
+        ],
+        "results": [
+          {
+            "label": "Validation images",
+            "value": "1,024"
+          },
+          {
+            "label": "Saved accuracy",
+            "value": "98.34%"
+          },
+          {
+            "label": "Saved AUC",
+            "value": "0.9965"
+          }
+        ],
+        "paragraphs": [
+          "I trained the model on Kaggle using Adam with a batch size of 16, up to 40 epochs and class-weighted cross-entropy to address class imbalance. The saved evaluation uses checkpoint 26, a 0.5 classification threshold and test-time augmentation.",
+          "These results are from the validation set used to select the checkpoint. The competition challenge test was evaluated separately."
+        ]
+      },
+      {
+        "title": "Five-fold testing",
+        "paragraphs": [
+          "In an experiment to improve the model for the finals, our team trained for 50 epochs per fold and reported 97.97% accuracy across 5,132 images using five-fold evaluation."
+        ]
+      }
+    ]
+  },
+  "publicationEligibility": "approved"
+}

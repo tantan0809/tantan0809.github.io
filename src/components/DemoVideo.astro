@@ -1,0 +1,17 @@
+---
+import {withBase} from '../lib/paths.ts';
+import {localMedia} from '../lib/ui.ts';
+interface Props {src:string;poster:string;captions?:string;title:string;description:string;portrait?:boolean;}
+const {src,poster,captions,title,description,portrait=false}=Astro.props;
+const asset=(p:string)=>localMedia(withBase(p.slice(1),import.meta.env.BASE_URL));
+---
+<figure class:list={['demo-video',{'demo-video-portrait':portrait}]}>
+ <h3>{title}</h3><p class="demo-description">{description}</p>
+ <div class:list={['video-frame',{'video-frame-portrait':portrait}]} style={portrait ? `--video-backdrop: url('${asset(poster)}')` : undefined}>
+ <video controls playsinline preload="none" poster={asset(poster)} width="1280" height="720" aria-label={title}>
+  <source src={asset(src)} type="video/mp4"/>
+  {captions&&<track kind="captions" src={asset(captions)} srclang="en" label="English scene descriptions"/>}
+  <p>Your browser cannot play this video. <a href={asset(src)}>Open the clip</a>.</p>
+ </video>
+ </div>
+</figure>

@@ -1,0 +1,7 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Container from '../components/Container.astro';
+import ProfileContent from '../components/ProfileContent.astro';
+import { publicProfile } from '../lib/production-profile.ts';
+---
+<PortfolioLayout title="Experience" description="Professional practice, education, laboratory work and research." current="/experience/"><Container class="page-shell"><header class="page-intro"><h1>Experience</h1></header><ProfileContent profile={publicProfile} section="experience" /></Container></PortfolioLayout>

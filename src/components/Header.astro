@@ -1,0 +1,18 @@
+---
+import Container from './Container.astro';
+import MobileMenu from './MobileMenu.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { uiHref } from '../lib/ui.ts';
+import type { NavigationItem } from '../lib/ui.ts';
+interface Props { brand: string; brandHref?: string; items?: NavigationItem[]; }
+const { brand, brandHref = '/', items = [] } = Astro.props;
+---
+<header class="site-header">
+  <Container class="header-inner">
+    <a class="wordmark" data-brand-link href={uiHref(brandHref, import.meta.env.BASE_URL)}>{brand}<span aria-hidden="true">.</span></a>
+    <nav class="desktop-navigation" aria-label="Main navigation">
+      {items.map(item => <a href={uiHref(item.href, import.meta.env.BASE_URL)} aria-current={item.current ? 'page' : undefined}>{item.label}</a>)}
+    </nav>
+    <div class="header-controls"><ThemeToggle />{items.length > 0 && <MobileMenu items={items} id="mobile-navigation" />}</div>
+  </Container>
+</header>

@@ -1,0 +1,38 @@
+---
+import PortfolioLayout from '../../layouts/PortfolioLayout.astro';
+import Container from '../../components/Container.astro';
+import CaseStudyContent from '../../components/CaseStudyContent.astro';
+import EvidenceMedia from '../../components/EvidenceMedia.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
+import ResearchDocument from '../../components/ResearchDocument.astro';
+
+import { getCollection, type CollectionEntry } from 'astro:content';
+import '../../styles/case-evidence.css';
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(entry => ({ params: { routeId: entry.data.routeId }, props: { entry } }));
+}
+interface Props { entry: CollectionEntry<'projects'>; }
+const { entry } = Astro.props;
+const { presentation, ...project } = entry.data;
+if (!presentation) throw new Error('Missing project presentation.');
+const item = { ...project, ...presentation };
+const headings=item.sections.map((s:{title:string})=>({depth:2,text:s.title,slug:s.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')}));
+const media=(path:string)=>item.approvedMedia.find((m:{path:string})=>m.path===path)!;
+---
+<PortfolioLayout title={item.title} description={item.summary} image={item.coverImage.path} current="/projects/"><Container><CaseStudyContent project={item} headings={headings} showGallery={false} showVideo={false} hasHero={!!item.hero}>
+ {item.hero&&<EvidenceMedia slot="hero" path={item.hero} alt={media(item.hero).alt} caption={item.heroCaption} lead />}
+ <dl slot="facts" class="case-key-facts">{item.facts.map((f:{label:string;value:string})=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+ {item.sections.map((s,i)=><section>
+  <h2 id={headings[i].slug} tabindex="-1">{s.title}</h2>
+  {s.paragraphs?.map(p=><p>{p}</p>)}
+  {s.bullets&&<ul class="technical-list">{s.bullets.map(p=><li>{p}</li>)}</ul>}
+  {s.table&&<div class="table-scroll" tabindex="0" role="region" aria-label={s.table.caption}><table class:list={{'register-table':item.projectId==='PLC-02'}}><caption>{s.table.caption}</caption><thead><tr>{s.table.headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{s.table.rows.map(row=><tr>{row.map((cell,j)=>j===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}
+  {s.results&&<dl class="result-list">{s.results.map(r=><div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>}
+  {s.diagram&&<ArchitectureDiagram kind={s.diagram}/>}
+  {s.videos && s.media ? <div class="demo-pair">{s.videos.map(v=><DemoVideo {...v}/>)}<EvidenceMedia path={s.media} alt={media(s.media).alt} caption={s.caption}/></div> : <>{s.videos?.map(v=><DemoVideo {...v}/>)}{s.media&&<EvidenceMedia path={s.media} alt={media(s.media).alt} caption={s.caption}/>}</>}
+  {s.figures?.map(m=><EvidenceMedia path={m.path} alt={media(m.path).alt} caption={m.caption}/>)}
+  {s.gallery&&<div class="prototype-collage" role="group" aria-label="Prototype photographs">{s.gallery.map(m=><EvidenceMedia path={m.path} alt={media(m.path).alt} caption={m.caption}/>)}</div>}
+  {s.document&&<ResearchDocument {...s.document}/>}
+ </section>)}
+ </CaseStudyContent></Container></PortfolioLayout>

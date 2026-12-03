@@ -1,0 +1,23 @@
+---
+import type { PublicProfile } from '../lib/profile-schema.ts';
+import ExperienceItem from './ExperienceItem.astro';
+import SkillCard from './SkillCard.astro';
+import EmptyState from './EmptyState.astro';
+import Button from './Button.astro';
+import CvDownloads from './CvDownloads.astro';
+import { withBase } from '../lib/paths.ts';
+import { localMedia } from '../lib/ui.ts';
+interface Props { profile?: PublicProfile; section: 'experience' | 'achievements' | 'about'; }
+const { profile, section } = Astro.props;
+---
+{section === 'experience' && <div class="profile-content">
+  {profile?.experience.length ? <div class="timeline">{profile.experience.map(item => <ExperienceItem {...item} />)}</div> : <EmptyState title="Experience not published" description="Professional, laboratory and research experience will appear here once approved." />}
+  {!!profile?.education.length && <section class="page-section"><h2>Education</h2><div class="timeline">{profile.education.map(item => <ExperienceItem role={item.title} organization={item.institution} period={item.period} description={item.description} />)}</div></section>}
+</div>}
+{section === 'achievements' && <div class="profile-content">{profile?.achievements.length ? <div class="achievement-list">{profile.achievements.map(item => <article><h2>{item.title}</h2><p class="muted">{item.kind}{item.period && ' · ' + item.period}</p>{item.context && <p>{item.context}</p>}</article>)}</div> : <EmptyState title="Achievements not published" description="Approved research, competition and award records will appear here." />}</div>}
+{section === 'about' && <div class="profile-content">
+  {profile ? <div class:list={['about-intro', { 'has-image': !!profile.image }]}><div><h2>{profile.displayName}</h2>{profile.professionalTitle && <p class="lead">{profile.professionalTitle}</p>}{profile.biography.map(p => <p>{p}</p>)}</div>{profile.image && <img class="profile-image" src={localMedia(withBase(profile.image.path.slice(1), import.meta.env.BASE_URL))} alt={profile.image.alt} width="480" height="480" />}</div> : <EmptyState title="Profile not published" description="Biography and personal information are awaiting publication approval." />}
+  {!!profile?.interests.length && <section class="page-section"><h2>Engineering interests</h2><ul>{profile.interests.map(item => <li>{item}</li>)}</ul></section>}
+  {!!profile?.expertise.length && <section class="page-section"><h2>Technical expertise</h2><div class="skill-grid">{profile.expertise.map(item => <SkillCard {...item} />)}</div></section>}
+  <section class="page-section contact-section" id="contact"><h2>Contact</h2>{profile?.email || profile?.links.length || profile?.cv || profile?.cvDownloads?.length ? <div class="contact-links">{profile.cv && <Button href={profile.cv}>Download CV</Button>}<CvDownloads files={profile.cvDownloads} />{profile.email && <a href={'mailto:' + profile.email}>{profile.email}</a>}{profile.links.map(link => <a href={link.url}>{link.label}</a>)}</div> : <p class="muted">Contact information and a CV have not been published.</p>}</section>
+</div>}

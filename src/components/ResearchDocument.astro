@@ -1,0 +1,8 @@
+---
+import {withBase} from '../lib/paths.ts';
+import {localMedia} from '../lib/ui.ts';
+interface Props {path:string;preview:string;title:string;}
+const {path,preview,title}=Astro.props;
+const asset=(p:string)=>localMedia(withBase(p.slice(1),import.meta.env.BASE_URL));
+---
+<figure class="research-document"><a href={asset(path)} aria-label={'Open '+title+' PDF'}><img src={asset(preview)} alt={title} loading="lazy" width="1800" height="1273"/></a><figcaption><span>{title}</span><div><a href={asset(path)}>Open PDF</a></div></figcaption></figure>

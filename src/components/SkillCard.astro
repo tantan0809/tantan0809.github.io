@@ -1,0 +1,6 @@
+---
+import TechTag from './TechTag.astro';
+interface Props { title: string; description?: string; technologies?: string[]; }
+const { title, description, technologies = [] } = Astro.props;
+---
+<article class="skill-card"><h3>{title}</h3>{description && <p>{description}</p>}{technologies.length > 0 && <ul class="tag-list">{technologies.map(label => <li><TechTag label={label} /></li>)}</ul>}</article>

@@ -1,0 +1,9 @@
+---
+import { getPublicProjects } from '../lib/production-projects.ts';
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import HomeContent from '../components/HomeContent.astro';
+import { publicProfile } from '../lib/production-profile.ts';
+import { projectCard } from '../lib/portfolio.ts';
+const projects = await getPublicProjects();
+---
+<PortfolioLayout title="Home" description="Engineering portfolio: projects, professional experience, technical practice and research."><HomeContent profile={publicProfile} projects={projects.filter(p => p.data.featured).map(p => projectCard({ ...p.data, ...p.data.presentation }, import.meta.env.BASE_URL))} /></PortfolioLayout>

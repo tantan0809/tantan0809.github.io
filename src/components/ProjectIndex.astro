@@ -1,0 +1,47 @@
+---
+import type { ProjectListItem } from '../lib/portfolio.ts';
+import ProjectCard from './ProjectCard.astro';
+import EmptyState from './EmptyState.astro';
+import { projectCard } from '../lib/portfolio.ts';
+interface Props { projects: ProjectListItem[]; fixtureHref?: string; }
+const { projects, fixtureHref } = Astro.props;
+const options = (key: 'engineeringCategory' | 'developmentStatus') => [...new Set(projects.map(p => p[key]))].sort();
+const technologies = [...new Set(projects.flatMap(p => p.technologyStack))].sort();
+---
+<div data-project-index data-project-count={projects.length}>
+{projects.length ? <>
+  <form class="project-filters" data-project-filters hidden aria-label="Filter projects">
+    <label>Engineering category<select name="category"><option value="">All categories</option>{options('engineeringCategory').map(value => <option value={value}>{value.replaceAll('-', ' ')}</option>)}</select></label>
+    <label>Technology<select name="technology"><option value="">All technologies</option>{technologies.map(value => <option value={value}>{value}</option>)}</select></label>
+    <label>Development status<select name="status"><option value="">All statuses</option>{options('developmentStatus').map(value => <option value={value}>{value.replaceAll('-', ' ')}</option>)}</select></label>
+    <button type="reset" class="button button-secondary">Reset filters</button>
+  </form>
+  <p class="filter-count muted" role="status" aria-live="polite" data-filter-count>{projects.length} projects</p>
+  <div class="project-grid">{projects.map(project => <div data-project-entry data-category={project.engineeringCategory} data-status={project.developmentStatus} data-technologies={JSON.stringify(project.technologyStack)}><ProjectCard project={{ ...projectCard(project, import.meta.env.BASE_URL), ...(fixtureHref ? { detailHref: fixtureHref } : {}) }} /></div>)}</div>
+  <div data-no-results hidden><EmptyState title="No matching projects" description="Try another filter or reset filters to see all projects." compact /></div>
+</> : <EmptyState title="No projects published yet" description="Project case studies are awaiting content approval. There are no published projects to filter." />}
+</div>
+<script>
+  import { matchesProject } from '../lib/portfolio.ts';
+  document.querySelectorAll<HTMLElement>('[data-project-index]').forEach(root => {
+    const form = root.querySelector<HTMLFormElement>('[data-project-filters]');
+    if (!form) return;
+    const entries = [...root.querySelectorAll<HTMLElement>('[data-project-entry]')];
+    const apply = () => {
+      const data = new FormData(form);
+      const filters = { category: String(data.get('category') ?? ''), technology: String(data.get('technology') ?? ''), status: String(data.get('status') ?? '') };
+      let count = 0;
+      for (const entry of entries) {
+        const match = matchesProject({ engineeringCategory: entry.dataset.category!, technologyStack: JSON.parse(entry.dataset.technologies!), developmentStatus: entry.dataset.status! } as Parameters<typeof matchesProject>[0], filters);
+        entry.hidden = !match;
+        if (match) count++;
+      }
+      root.querySelector('[data-filter-count]')!.textContent = count + (count === 1 ? ' project' : ' projects');
+      (root.querySelector('[data-no-results]') as HTMLElement).hidden = count > 0;
+    };
+    form.addEventListener('submit', e => e.preventDefault());
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', event => { event.preventDefault(); form.querySelectorAll<HTMLSelectElement>('select').forEach(select => { select.value = ''; }); apply(); });
+    form.hidden = false;
+  });
+</script>

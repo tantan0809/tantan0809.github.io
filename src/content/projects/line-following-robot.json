@@ -1,0 +1,113 @@
+{
+  "projectId": "ROB-03",
+  "routeId": "line-following-robot",
+  "title": "Arduino Line-Following Robot",
+  "summary": "Automation Control System project using two analog line inputs and PID motor correction.",
+  "engineeringCategory": "control-automation",
+  "projectType": "coursework",
+  "developmentStatus": "completed-evaluation",
+  "individualRole": "Team Leader",
+  "technologyStack": [
+    "Arduino",
+    "C/C++",
+    "AFMotor",
+    "PID Control"
+  ],
+  "featured": true,
+  "approvedMedia": [
+    {
+      "path": "/media/line-robot-photo.jpg",
+      "kind": "image",
+      "alt": "Physical Arduino line-following robot."
+    },
+    {
+      "path": "/media/line-following-demo-1-1x.mp4",
+      "kind": "video",
+      "alt": "Line-following robot demonstration on a taped track."
+    },
+    {
+      "path": "/media/line-following-poster.jpg",
+      "kind": "image",
+      "alt": "Line-following robot on its indoor track."
+    }
+  ],
+  "presentation": {
+    "statusLabel": "Presented",
+    "coverImage": {
+      "path": "/media/line-robot-photo.jpg",
+      "alt": "Physical Arduino line-following robot with four wheels and front sensor."
+    },
+    "hero": "/media/line-robot-photo.jpg",
+    "heroCaption": "Arduino line-following robot",
+    "facts": [
+      {
+        "label": "Project type",
+        "value": "Coursework"
+      },
+      {
+        "label": "Controller",
+        "value": "PID"
+      },
+      {
+        "label": "Implementation",
+        "value": "Arduino · AFMotor"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Project overview",
+        "paragraphs": [
+          "Built a four-wheel line-following robot for the Automatic Control System course project. Two downward-facing infrared sensors detect the contrast between the track and the floor. An Arduino Uno R3 processes their readings and adjusts the DC motors through an L293D motor shield."
+        ]
+      },
+      {
+        "title": "Team contribution",
+        "paragraphs": [
+          "Led a two-student team on the course project and co-authored the report."
+        ]
+      },
+      {
+        "title": "Control implementation",
+        "bullets": [
+          "Error calculation and motor mapping: Two analog sensor readings produce a line-position error. Motor outputs account for the reversed mounting of two of the four drive channels.",
+          "Controller configuration: PID_v1_bc uses Kp = 0.8, Ki = 0 and Kd = 2, with a 15 ms sample-time setting. With Ki set to zero, this configuration uses proportional and derivative action.",
+          "Output conditioning: A dead zone and PWM clamping constrain motor commands. When both readings exceed the line-loss threshold, the program stops all motor channels."
+        ]
+      },
+      {
+        "title": "Firmware logic",
+        "paragraphs": [
+          "This sketch reads two analog sensors and uses their difference to adjust motor speed. It stops the motors when both readings exceed the line-loss threshold."
+        ],
+        "bullets": [
+          "Sensors on A0 and A1 are mapped to a line-position error with a setpoint of zero.",
+          "PID_v1_bc is configured with Kp = 0.8, Ki = 0 and Kd = 2; the integral term is disabled in this setup.",
+          "A dead zone of 10 and a PWM limit of 255 constrain the speed commands. Motor channels 1 and 4 have their directions reversed to match their mounting.",
+          "The line-loss threshold is 600 for both sensors; the loop then releases all four motors. Serial output reports sensor readings and control values."
+        ]
+      },
+      {
+        "title": "Prototype and testing",
+        "paragraphs": [
+          "The four-wheel prototype was demonstrated on a taped closed-loop track. Changes in ambient light and dust can affect the infrared sensor readings, so sensor placement and the detection threshold matter for reliable tracking."
+        ],
+        "videos": [
+          {
+            "src": "/media/line-following-demo-1-1x.mp4",
+            "poster": "/media/line-following-poster.jpg",
+            "title": "Line-following demonstration",
+            "description": "The robot follows a taped indoor track."
+          }
+        ]
+      },
+      {
+        "title": "Limitations and next steps",
+        "bullets": [
+          "Line tracking is not yet stable, and the robot needs smoother steering through bends.",
+          "Next steps include automatic line recovery, obstacle avoidance when the line is obstructed, wheel-speed feedback and repeatable lap-time trials."
+        ]
+      }
+    ]
+  },
+  "publicationEligibility": "approved"
+}

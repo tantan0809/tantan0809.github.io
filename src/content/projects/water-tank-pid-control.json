@@ -1,0 +1,231 @@
+{
+  "projectId": "PLC-01",
+  "routeId": "water-tank-pid-control",
+  "title": "Water Tank PID Control",
+  "summary": "A single-tank water-level control simulation using PID, MATLAB/Simulink, TIA Portal and Factory I/O.",
+  "engineeringCategory": "control-automation",
+  "projectType": "coursework",
+  "developmentStatus": "completed",
+  "individualRole": "Individual project",
+  "technologyStack": [
+    "MATLAB",
+    "Simulink",
+    "PID",
+    "TIA Portal",
+    "Factory I/O"
+  ],
+  "featured": true,
+  "approvedMedia": [
+    {
+      "path": "/media/plc-water-simulation.jpg",
+      "kind": "image",
+      "alt": "Factory I/O simulation of a water tank and control panel."
+    },
+    {
+      "path": "/media/plc-water-simulink.jpg",
+      "kind": "image",
+      "alt": "Simulink block diagram for water tank PID control."
+    },
+    {
+      "path": "/media/plc-water-ladder.jpg",
+      "kind": "image",
+      "alt": "Ladder logic shown in TIA Portal."
+    },
+    {
+      "path": "/media/plc-water-ladder-setpoint.jpg",
+      "kind": "image",
+      "alt": "Ladder network scaling the water-level setpoint."
+    },
+    {
+      "path": "/media/plc-water-ladder-valve.jpg",
+      "kind": "image",
+      "alt": "Ladder network selecting the drain-valve command."
+    },
+    {
+      "path": "/media/plc-water-ladder-output.jpg",
+      "kind": "image",
+      "alt": "Ladder networks for the run indicator and inlet-valve output scaling."
+    },
+    {
+      "path": "/media/plc-water-tia-trend.jpg",
+      "kind": "image",
+      "alt": "PID pretuning trend displayed in TIA Portal."
+    },
+    {
+      "path": "/media/plc-water-tuning-parameters.jpg",
+      "kind": "image",
+      "alt": "PID Compact parameters after pretuning in TIA Portal."
+    },
+    {
+      "path": "/media/plc-water-response.jpg",
+      "kind": "image",
+      "alt": "Simulink response to a 5 cm water-level setpoint."
+    },
+    {
+      "path": "/media/plc-water-rise-time.jpg",
+      "kind": "image",
+      "alt": "Simulink cursors measuring the 5 cm setpoint rise time."
+    },
+    {
+      "path": "/media/plc-water-settling-time.jpg",
+      "kind": "image",
+      "alt": "Simulink cursors measuring the 5 cm setpoint settling time."
+    }
+  ],
+  "presentation": {
+    "categoryLabel": "Coursework",
+    "coverImage": {
+      "path": "/media/plc-water-simulation.jpg",
+      "alt": "Factory I/O simulation of a water tank and control panel."
+    },
+    "hero": "/media/plc-water-simulation.jpg",
+    "heroCaption": "Water-level control in Factory I/O",
+    "facts": [
+      {
+        "label": "Project type",
+        "value": "Coursework"
+      },
+      {
+        "label": "Role",
+        "value": "Individual project"
+      },
+      {
+        "label": "Implementation",
+        "value": "Simulation"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Project overview",
+        "paragraphs": [
+          "This project implements PID level control for a single water tank by regulating its inlet flow. A nonlinear model is analyzed in MATLAB/Simulink alongside a virtual Factory I/O station connected to Siemens TIA Portal."
+        ]
+      },
+      {
+        "title": "Model and controller",
+        "paragraphs": [
+          "The tank model follows the balance between pump inflow and valve outflow. The simulated level is fed back and subtracted from the setpoint; the resulting error drives a discrete PID controller, followed by an output saturation block and the nonlinear tank model.",
+          "The proportional, integral and derivative terms are built as Simulink blocks. The integral uses a Tustin approximation and the derivative a backward difference. The current Simulink file is configured with Kp = 17, Ki = 0.0018, Kd = 0.01 and a 0.1 s sample time."
+        ],
+        "media": "/media/plc-water-simulink.jpg",
+        "caption": "Simulink model of the tank and controller."
+      },
+      {
+        "title": "PLC implementation",
+        "paragraphs": [
+          "The TIA Portal ladder program connects the Factory I/O tank to the controller and prepares the signals used for monitoring and operation. Its networks handle sensor and setpoint scaling, drain-valve selection, run indication and inlet-valve output scaling.",
+          "NORM_X and SCALE_X convert the level sensor signal from 0–10 to a 0–100 range. The setpoint follows a similar scaling path; CONV prepares values for display. MOVE selects the drain-valve command according to the HMI enable bit. The output network scales an integer range of 0–27648 to 0–10 for the inlet valve."
+        ],
+        "figures": [
+          {
+            "path": "/media/plc-water-ladder.jpg",
+            "caption": "Ladder: communication block and water-level sensor scaling."
+          },
+          {
+            "path": "/media/plc-water-ladder-setpoint.jpg",
+            "caption": "Ladder: water-level setpoint scaling."
+          },
+          {
+            "path": "/media/plc-water-ladder-valve.jpg",
+            "caption": "Ladder: drain-valve command selection."
+          },
+          {
+            "path": "/media/plc-water-ladder-output.jpg",
+            "caption": "Ladder: run indicator and inlet-valve output scaling."
+          }
+        ]
+      },
+      {
+        "title": "PID tuning in TIA Portal",
+        "paragraphs": [
+          "The PID Compact pretuning display plots the setpoint, scaled input and controller output. In the recorded trace, the level approaches the setpoint after a transient, while the output oscillates and reaches its limits. The parameter screen shows the controller configuration after pretuning."
+        ],
+        "figures": [
+          {
+            "path": "/media/plc-water-tia-trend.jpg",
+            "caption": "PID pretuning trend in TIA Portal."
+          },
+          {
+            "path": "/media/plc-water-tuning-parameters.jpg",
+            "caption": "PID Compact parameters after pretuning."
+          }
+        ]
+      },
+      {
+        "title": "Simulation results",
+        "paragraphs": [
+          "The table summarizes the simulation responses after rescaling. At a 50 cm setpoint, the converted level is approximately 49.98 cm at 296.1 s, with a 0.02 cm difference from the setpoint. The 10–90% rise time is 88.757 s and the ±2% settling time is 149.4 s.",
+          "The table retains the overshoot values reported for each case. The original Simulink plots below use the earlier scale: levels are one tenth and times are ten times the values in the table."
+        ],
+        "table": {
+          "caption": "Rescaled simulation results",
+          "headers": [
+            "Setpoint (cm)",
+            "Initial level (cm)",
+            "Overshoot reported (%)",
+            "Steady-state error (cm)",
+            "Rise time (s)",
+            "Settling time (s)"
+          ],
+          "rows": [
+            [
+              "50",
+              "30",
+              "0.04",
+              "0.02",
+              "88.757",
+              "149.4"
+            ],
+            [
+              "80",
+              "30",
+              "0.02",
+              "0.01",
+              "81.854",
+              "125.1"
+            ],
+            [
+              "140",
+              "20",
+              "0",
+              "0",
+              "26.764",
+              "35.8"
+            ],
+            [
+              "170",
+              "20",
+              "0",
+              "0",
+              "44.940",
+              "86.5"
+            ],
+            [
+              "200",
+              "20",
+              "0",
+              "0",
+              "39.947",
+              "78.3"
+            ]
+          ]
+        },
+        "figures": [
+          {
+            "path": "/media/plc-water-response.jpg",
+            "caption": "Original-scale plot: final difference for the 5 cm setpoint, equivalent to 50 cm after rescaling."
+          },
+          {
+            "path": "/media/plc-water-rise-time.jpg",
+            "caption": "Original-scale plot: 10–90% rise-time measurement; divide the displayed time by 10."
+          },
+          {
+            "path": "/media/plc-water-settling-time.jpg",
+            "caption": "Original-scale plot: ±2% settling time; divide the displayed time by 10."
+          }
+        ]
+      }
+    ]
+  },
+  "publicationEligibility": "approved"
+}

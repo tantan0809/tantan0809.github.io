@@ -1,0 +1,11 @@
+---
+import PortfolioLayout from './PortfolioLayout.astro';
+import Container from '../components/Container.astro';
+import CaseStudyContent from '../components/CaseStudyContent.astro';
+import type { PublicProject } from '../lib/project-schema.ts';
+interface Props { project?: PublicProject; frontmatter?: { project: PublicProject }; headings?: { depth:number; slug:string; text:string }[]; }
+const project = Astro.props.project ?? Astro.props.frontmatter?.project;
+if (!project) throw new Error('A validated public project is required.');
+const { headings = [] } = Astro.props;
+---
+<PortfolioLayout title={project.title} description={project.summary} current="/projects/"><Container><CaseStudyContent project={project} headings={headings}><slot /></CaseStudyContent></Container></PortfolioLayout>

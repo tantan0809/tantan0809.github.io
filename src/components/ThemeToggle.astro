@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+interface Props { class?: string; }
+const { class: className } = Astro.props;
+---
+<button type="button" class:list={['icon-button', 'theme-toggle', className]} data-theme-toggle aria-label="Switch theme" hidden>
+  <Icon name="sun" class="theme-sun" /><Icon name="moon" class="theme-moon" />
+</button>

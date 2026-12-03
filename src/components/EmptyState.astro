@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { title: string; description?: string; compact?: boolean; }
+const { title, description, compact = false } = Astro.props;
+---
+<div class:list={['empty-state', { compact }]}><Icon name="image" /><div><p class="empty-title">{title}</p>{description && <p class="muted">{description}</p>}</div></div>

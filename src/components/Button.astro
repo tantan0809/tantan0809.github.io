@@ -1,0 +1,8 @@
+---
+import { uiHref } from '../lib/ui.ts';
+interface Props { href?: string; variant?: 'primary' | 'secondary' | 'ghost'; disabled?: boolean; loading?: boolean; type?: 'button' | 'submit'; class?: string; }
+const { href, variant = 'primary', disabled = false, loading = false, type = 'button', class: className } = Astro.props;
+const target = uiHref(href, import.meta.env.BASE_URL);
+const classes = ['button', 'button-' + variant, className];
+---
+{target && !disabled && !loading ? <a class:list={classes} href={target}><slot /></a> : <button class:list={classes} type={type} disabled={disabled || loading} aria-busy={loading || undefined}><slot /></button>}

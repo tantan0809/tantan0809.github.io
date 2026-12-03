@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import Button from '../components/Button.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import SkillCard from '../components/SkillCard.astro';
+import ExperienceItem from '../components/ExperienceItem.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
+import ProjectStatus from '../components/ProjectStatus.astro';
+import TechTag from '../components/TechTag.astro';
+import { fixtureMarker, navigation, projects, skills, gallery, localVideo } from './fixtures.ts';
+import './design-preview.css';
+---
+<BaseLayout title="Engineering — Design Preview" brand="Engineering" brandHref="/__design/" navigation={navigation} footerNote="Local design study · All content is illustrative">
+  <div slot="notice" class="preview-notice"><Container><span>Local design preview · Illustrative content only</span><a href="#components">Component library</a></Container></div>
+  <div data-design-fixture={fixtureMarker}>
+    <section class="preview-hero">
+      <Container class="hero-grid">
+        <div class="hero-copy">
+          <h1>Where software<br />meets <span>the physical.</span></h1>
+          <p>A considered space for robotics, embedded systems, and the engineering that connects them.</p>
+          <div class="hero-actions"><Button href="/__design/#work">Explore the layout</Button><Button href="/__design/#components" variant="ghost">Inspect components</Button></div>
+          <p class="hero-disciplines">Robotics / Embedded systems / Automation</p>
+        </div>
+        <figure>
+          <div class="discipline-stack" role="img" aria-label="Conceptual relationship between physical systems, embedded control, and software. Design illustration only.">
+            <div class="discipline-node"><svg class="node-shape" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="7" y="7" width="26" height="26" rx="3"/><circle cx="20" cy="20" r="7"/></svg><span>Physical<strong>Systems</strong></span></div>
+            <div class="discipline-node"><svg class="node-shape" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="10" y="10" width="20" height="20" rx="3"/><path d="M15 4v6m10-6v6M15 30v6m10-6v6M4 15h6m-6 10h6m20-10h6m-6 10h6"/></svg><span>Embedded<strong>Control</strong></span></div>
+            <div class="discipline-node"><svg class="node-shape" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="3"/><path d="M5 15h30M12 22h7m-7 5h16"/></svg><span>Software<strong>Interfaces</strong></span></div>
+          </div><figcaption class="diagram-caption">A conceptual engineering stack</figcaption>
+        </figure>
+      </Container>
+    </section>
+    <section class="preview-section"><Container><SectionHeading title="Selected work" id="work" description="Generic card fixtures demonstrate structure. No real portfolio projects are published." /><ProjectGrid projects={projects} /></Container></section>
+    <section class="preview-section"><Container class="expertise-layout"><SectionHeading title="Technical expertise" id="expertise" description="A clear way to group technologies, with room for the work that supports them." /><div class="skill-grid">{skills.map(skill => <SkillCard {...skill} />)}</div></Container></section>
+    <section class="preview-section"><Container class="experience-layout"><SectionHeading title="Professional experience" id="experience" description="Role, contribution, and context. Dates and names appear only when supplied." /><div><ExperienceItem role="Engineering role" organization="Organization placeholder" description="This is an experience-component fixture, not the owner's employment history." contributions={['Describe the individual responsibility.', 'Distinguish simulation, testing, and deployment.']} /></div></Container></section>
+    <section class="preview-section"><Container class="preview-contact"><h2>Good engineering starts with a clear conversation.</h2><p>Contact details and CV links have not been supplied for this preview. The layout remains complete without a dead button.</p></Container></section>
+    <section class="laboratory"><Container>
+      <div class="lab-heading"><h2 id="components" tabindex="-1">Component laboratory</h2><p>Development fixtures for typography, optional data, interaction, and long-content review. These examples are excluded from production.</p></div>
+      <section class="lab-group"><h3>Typography & theme</h3><div class="lab-grid"><div class="type-specimen"><p class="display-sample">Clarity from system to detail.</p><p>Body copy stays comfortable to read. A consistent type scale separates the main story, project context, and supporting technical detail.</p><code>Python / C++ / ESP32 / OpenCV</code></div><div><div class="lab-row"><button class="button button-secondary" type="button" data-theme-system>Use system theme</button><p data-theme-preference-label class="muted">Following system preference</p></div><p class="lab-caption">Use the theme control in the header to compare light and dark.</p></div></div></section>
+      <section class="lab-group"><h3>Semantic surfaces</h3><div class="token-grid">{[{label:'Canvas',token:'--canvas'},{label:'Surface',token:'--surface'},{label:'Primary action',token:'--primary'},{label:'Focus',token:'--focus'}].map(item => <div class="token-item"><div class="token-swatch" style={`background:var(${item.token})`}></div><p>{item.label}</p><span>{item.token}</span></div>)}</div></section>
+      <section class="lab-group"><h3>Actions & states</h3><div class="lab-row"><Button href="/__design/#work">View card examples</Button><Button href="/__design/#expertise" variant="secondary">View expertise</Button><Button disabled>Action unavailable</Button><Button loading>Loading state example</Button></div></section>
+      <section class="lab-group"><h3>Technology & project status</h3><div class="lab-row"><TechTag label="C/C++" /><TechTag label="A technology label with a longer name" /><ProjectStatus status="completed" /><ProjectStatus status="completed-evaluation" /><ProjectStatus status="in-development" /><ProjectStatus status="unconfirmed" /></div></section>
+      <section class="lab-group"><h3>Missing & long content</h3><div class="lab-grid"><ProjectCard project={{ title:'Long project title demonstrating reliable wrapping across the narrowest supported viewport without truncating the engineering context',summary:'A generic stress fixture with a deliberately long description. Optional images, categories, technologies, statuses, and links are absent so the card can be reviewed without fabricated details.' }} /><div><ProjectGrid projects={[]} emptyDescription="No approved entries have been supplied." /><SkillCard title="Skill group with no optional content" /><ExperienceItem role="Role without organization, dates, or description" /></div></div></section>
+      <section class="lab-group"><h3>Gallery</h3><div class="lab-grid"><MediaGallery items={gallery} /><MediaGallery /></div></section>
+      <section class="lab-group"><h3>Video — load on request</h3><div class="lab-grid"><VideoEmbed src={localVideo} title="Generic motion fixture" /><VideoEmbed title="Optional video" /></div><p class="lab-caption">The local animation is a synthetic media test, not a project demonstration.</p></section>
+    </Container></section>
+  </div>
+</BaseLayout>

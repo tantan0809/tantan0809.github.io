@@ -1,0 +1,187 @@
+{
+  "projectId": "PLC-02",
+  "routeId": "plc-motor-speed-control",
+  "title": "PLC Motor Speed Control via Modbus RTU",
+  "summary": "A Mitsubishi PLC–HMI system for monitoring and controlling an inverter-driven three-phase motor.",
+  "engineeringCategory": "control-automation",
+  "projectType": "coursework",
+  "developmentStatus": "completed",
+  "individualRole": "Individual project",
+  "technologyStack": [
+    "Mitsubishi FX5U",
+    "GX Works3",
+    "GT Designer3",
+    "Modbus RTU",
+    "PID"
+  ],
+  "featured": true,
+  "approvedMedia": [
+    {
+      "path": "/media/plc-motor-hardware.jpg",
+      "kind": "image",
+      "alt": "Laboratory PLC, HMI, inverter and three-phase motor setup."
+    },
+    {
+      "path": "/media/plc-motor-architecture.jpg",
+      "kind": "image",
+      "alt": "HMI, PLC, inverter and motor communication architecture."
+    },
+    {
+      "path": "/media/motor-wiring.jpg",
+      "kind": "image",
+      "alt": "Laboratory PLC kit wiring."
+    },
+    {
+      "path": "/media/motor-modbus-sequence.jpg",
+      "kind": "image",
+      "alt": "ADPRW Modbus communication sequence."
+    },
+    {
+      "path": "/media/plc-motor-hmi.png",
+      "kind": "image",
+      "alt": "Motor speed control HMI screen."
+    },
+    {
+      "path": "/media/motor-hmi-trend.png",
+      "kind": "image",
+      "alt": "PID control and trend screen on the HMI."
+    },
+    {
+      "path": "/media/motor-pid-trend-1500.png",
+      "kind": "image",
+      "alt": "HMI PID trend with a displayed speed of 1497 rpm."
+    },
+    {
+      "path": "/media/motor-pid-trend-1000.png",
+      "kind": "image",
+      "alt": "HMI PID trend with a displayed speed of 997 rpm."
+    }
+  ],
+  "presentation": {
+    "categoryLabel": "Coursework",
+    "coverImage": {
+      "path": "/media/plc-motor-hardware.jpg",
+      "alt": "Laboratory PLC, HMI, inverter and three-phase motor setup."
+    },
+    "hero": "/media/plc-motor-hardware.jpg",
+    "heroCaption": "Laboratory motor-control setup",
+    "facts": [
+      {
+        "label": "Project type",
+        "value": "Coursework"
+      },
+      {
+        "label": "Role",
+        "value": "Individual project"
+      },
+      {
+        "label": "Implementation",
+        "value": "Laboratory setup"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Project overview",
+        "paragraphs": [
+          "This laboratory system controls a three-phase induction motor using a Mitsubishi FX5U PLC, GS2107-WTBD-N HMI and FR-A820 inverter. The HMI sends operator commands to the PLC over Ethernet; the PLC exchanges control and feedback data with the inverter over RS485.",
+          "The project covers hardware connections, ladder programming in GX Works3, HMI design in GT Designer3, Modbus RTU communication and PID-based speed control."
+        ],
+        "media": "/media/plc-motor-architecture.jpg",
+        "caption": "Control and communication architecture."
+      },
+      {
+        "title": "Hardware and operating modes",
+        "paragraphs": [
+          "The FR-A820 drives the three-phase induction motor through its U–V–W outputs. The HMI is connected to the PLC, and the PLC acts as Modbus RTU master with the inverter as slave.",
+          "Manual mode converts the operator's speed setting into a frequency command. Auto mode compares the setpoint with inverter feedback and uses the PLC PID instruction to calculate the command. The configured range is 0–1500 rpm, corresponding to 0–50.00 Hz."
+        ],
+        "media": "/media/motor-wiring.jpg",
+        "caption": "PLC laboratory kit and wiring."
+      },
+      {
+        "title": "PLC program and data",
+        "paragraphs": [
+          "The GX Works3 ladder program initializes control values, limits setpoints, selects Manual or Auto, prepares forward/reverse/stop commands and runs the communication sequence. The main registers are shown below.",
+          "In Manual mode, D72 = D5 × 10 / 3, so 1500 rpm maps to 5000, or 50.00 Hz. In Auto mode, the PID instruction uses D0, D1 and the parameter area beginning at D100; its output D10 is scaled to D72 and limited to the command range. D1 is calculated from inverter feedback D710 × 3 / 10."
+        ],
+        "table": {
+          "caption": "PLC registers used in the report",
+          "headers": [
+            "Register",
+            "Function"
+          ],
+          "rows": [
+            [
+              "D0",
+              "Auto speed setpoint"
+            ],
+            [
+              "D1",
+              "Scaled speed feedback"
+            ],
+            [
+              "D5",
+              "Manual speed setpoint"
+            ],
+            [
+              "D10",
+              "PID output"
+            ],
+            [
+              "D72",
+              "Inverter frequency command"
+            ],
+            [
+              "D100–D122",
+              "PID parameter area"
+            ],
+            [
+              "D700",
+              "Run and direction command"
+            ],
+            [
+              "D710",
+              "Inverter feedback"
+            ]
+          ]
+        }
+      },
+      {
+        "title": "Modbus RTU communication",
+        "paragraphs": [
+          "The configured serial link uses station 1, 9600 bps, 8 data bits, even parity and 1 stop bit. ADPRW transactions are sequenced to avoid simultaneous requests: M300 writes the frequency command, M310 writes the run command, and M320 reads inverter feedback.",
+          "The report describes M900/M999 fault handling and M50 reset. On a communication fault, the program sets the frequency and run commands to zero and resets the sequence."
+        ],
+        "media": "/media/motor-modbus-sequence.jpg",
+        "caption": "ADPRW command and feedback sequence."
+      },
+      {
+        "title": "HMI and testing",
+        "paragraphs": [
+          "The HMI provides Start/Stop, forward/reverse and Manual/Auto controls, setpoint entry, feedback display and trend monitoring. The report includes screenshots of the operation screen and PID trend.",
+          "The manual test table lists setpoints of 300, 600, 900, 1200 and 1500 rpm, with corresponding frequency commands of 10, 20, 30, 40 and 50 Hz. The displayed speed is calculated from inverter frequency feedback.",
+          "The HMI screenshots below show displayed values of 1497 and 997 rpm during trend demonstrations."
+        ],
+        "figures": [
+          {
+            "path": "/media/plc-motor-hmi.png",
+            "caption": "HMI operation screen."
+          },
+          {
+            "path": "/media/motor-hmi-trend.png",
+            "caption": "PID control and trend screen."
+          },
+          {
+            "path": "/media/motor-pid-trend-1500.png",
+            "caption": "HMI trend with 1497 rpm displayed."
+          },
+          {
+            "path": "/media/motor-pid-trend-1000.png",
+            "caption": "HMI trend with 997 rpm displayed."
+          }
+        ]
+      }
+    ]
+  },
+  "publicationEligibility": "approved"
+}

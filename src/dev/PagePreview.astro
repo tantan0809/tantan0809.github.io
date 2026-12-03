@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+import HomeContent from '../components/HomeContent.astro';
+import ProfileContent from '../components/ProfileContent.astro';
+import ProjectIndex from '../components/ProjectIndex.astro';
+import { projectCard, portfolioNavigation } from '../lib/portfolio.ts';
+import { fixtureProfile, fixtureProjects, marker } from './page-fixtures.ts';
+import '../styles/pages.css';
+import './page-preview.css';
+---
+<BaseLayout title="Page layouts — illustrative preview" brand="Portfolio" navigation={portfolioNavigation('')} footerNote="Illustrative UI fixtures only">
+  <p slot="notice" class="preview-notice">Development page preview · Illustrative fixtures only</p>
+  <div data-page-fixture={marker}>
+    <HomeContent profile={fixtureProfile} projects={fixtureProjects.map(p => ({...projectCard(p, import.meta.env.BASE_URL), detailHref:'/__case-study/'}))} />
+    <Container><section class="fixture-section" id="filters"><h2>Project filtering fixture</h2><ProjectIndex projects={fixtureProjects} fixtureHref="/__case-study/" /></section>
+    <section class="fixture-section"><h2>Experience and education fixture</h2><ProfileContent profile={fixtureProfile} section="experience" /></section>
+    <section class="fixture-section"><h2>Achievements fixture</h2><ProfileContent profile={fixtureProfile} section="achievements" /></section>
+    <section class="fixture-section"><h2>About and contact fixture</h2><ProfileContent profile={fixtureProfile} section="about" /></section></Container>
+  </div>
+</BaseLayout>

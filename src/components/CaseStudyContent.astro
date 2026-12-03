@@ -1,0 +1,54 @@
+---
+import type { CaseStudyView } from '../lib/portfolio.ts';
+import { projectCategoryLabel, formatProjectTimeline } from '../lib/portfolio.ts';
+import ProjectStatus from './ProjectStatus.astro';
+import TechTag from './TechTag.astro';
+import MediaGallery from './MediaGallery.astro';
+import VideoEmbed from './VideoEmbed.astro';
+import Button from './Button.astro';
+import { withBase } from '../lib/paths.ts';
+interface Props { project: CaseStudyView; inspectMedia?: boolean; showGallery?: boolean; showVideo?: boolean; hasHero?: boolean; headings?: { depth: number; slug: string; text: string }[]; }
+const { project, headings = [], inspectMedia = false, showGallery = true, showVideo = true, hasHero = Astro.slots.has('hero') } = Astro.props;
+const gallery = project.approvedMedia.filter(m => m.kind === 'image').map(m => ({ src: withBase(m.path.slice(1), import.meta.env.BASE_URL), alt: m.alt, caption: inspectMedia ? m.alt : undefined }));
+const localVideo = project.approvedMedia.find(m => m.kind === 'video');
+const chapters = headings.filter(h=>h.depth===2);
+---
+<article class="case-study">
+  <div class:list={['case-top', {'with-media': hasHero}]}><div class="case-header"><Button href="/projects/" variant="ghost">All projects</Button><h1>{project.title}</h1><div class="case-meta"><span>{project.categoryLabel ?? projectCategoryLabel(project.engineeringCategory)}</span><ProjectStatus status={project.developmentStatus} label={project.statusLabel} /></div><p class="lead">{project.summary}</p>
+    {(project.timeline || project.individualRole) && <dl class="case-facts">{project.timeline && <div><dt>Timeline</dt><dd>{formatProjectTimeline(project.timeline)}</dd></div>}{project.individualRole && <div><dt>Individual role</dt><dd>{project.individualRole}</dd></div>}</dl>}
+    {!!project.technologyStack.length && <ul class="tag-list" aria-label="Technologies">{project.technologyStack.map(label => <li><TechTag label={label} /></li>)}</ul>}
+  </div>
+  <slot name="hero" /></div><slot name="facts" />
+  <div class="case-body">
+    {!!chapters.length && <nav aria-label="Project contents" class="case-toc" data-case-toc><details open><summary>Contents</summary><ol>{chapters.map(h=><li><a href={'#'+h.slug}>{h.text}</a></li>)}</ol></details></nav>}
+    <div class="prose"><slot /></div>
+  </div>
+  {showGallery && !!gallery.length && <section class="page-section"><h2>Project media</h2><MediaGallery items={gallery} fullSizeLinks={inspectMedia} /></section>}
+  {showVideo && localVideo && <section class="page-section"><h2>Demonstration</h2><VideoEmbed src={withBase(localVideo.path.slice(1), import.meta.env.BASE_URL)} title={localVideo.alt} /></section>}
+  {project.videoUrl && <section class="page-section"><h2>Video</h2><a href={project.videoUrl}>Watch the approved demonstration</a></section>}
+  {project.githubUrl && <p class="page-section"><a href={project.githubUrl}>View project repository</a></p>}
+  <div class="page-section"><Button href="/projects/" variant="secondary">Back to projects</Button></div>
+</article>
+<script>
+ document.querySelectorAll<HTMLElement>('[data-case-toc]').forEach(nav=>{
+  const panel=nav.querySelector<HTMLDetailsElement>('details');
+  const links=Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+  const narrow=window.matchMedia('(max-width:47.999rem)');
+  const sync=()=>{if(panel)panel.open=!narrow.matches;};sync();narrow.addEventListener('change',sync);
+  const activate=(id:string)=>links.forEach(link=>{if(link.hash==='#'+id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');});
+  for (const link of links) {
+    link.addEventListener('click', () => {
+      const id = link.hash.slice(1);
+      activate(id);
+      if (narrow.matches && panel) {
+        document.getElementById(id)?.focus({ preventScroll: true });
+        panel.open = false;
+      }
+    });
+  }
+  if('IntersectionObserver' in window){
+   const observer=new IntersectionObserver(entries=>{const visible=entries.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top);if(visible[0])activate(visible[0].target.id);},{rootMargin:'-15% 0px -65% 0px'});
+   links.forEach(link=>{const heading=document.getElementById(link.hash.slice(1));if(heading)observer.observe(heading);});
+  }
+ });
+</script>

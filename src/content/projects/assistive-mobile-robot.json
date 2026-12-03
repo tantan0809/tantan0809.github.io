@@ -1,0 +1,196 @@
+{
+  "projectId": "ROB-01",
+  "routeId": "assistive-mobile-robot",
+  "title": "AMR for Elderly Care",
+  "summary": "An indoor mobile robot that follows a person, transports belongings and monitors falls to assist older adults.",
+  "engineeringCategory": "robotics",
+  "projectType": "research",
+  "developmentStatus": "completed-evaluation",
+  "timeline": {
+    "start": "2025-12",
+    "end": "2026-11"
+  },
+  "individualRole": "Research Project Leader",
+  "technologyStack": [
+    "Python",
+    "OpenCV",
+    "YOLO11n",
+    "DeepSORT",
+    "MediaPipe",
+    "Arduino Mega",
+    "RGB-D"
+  ],
+  "featured": true,
+  "approvedMedia": [
+    {
+      "path": "/media/amr-fall-cover.jpg",
+      "kind": "image",
+      "alt": "Assistive mobile robot during a simulated fall test."
+    },
+    {
+      "path": "/media/amr-following-cover.png",
+      "kind": "image",
+      "alt": "Assistive mobile robot following a participant during an indoor test."
+    },
+    {
+      "path": "/media/amr-obstacle-1_2x.mp4",
+      "kind": "video",
+      "alt": "Obstacle Avoidance — 1.2× Playback"
+    },
+    {
+      "path": "/media/amr-obstacle-poster.jpg",
+      "kind": "image",
+      "alt": "Indoor obstacle-avoidance demonstration."
+    },
+    {
+      "path": "/media/amr-fall-lowlight-18s.mp4",
+      "kind": "video",
+      "alt": "Low-Light Following and Fall Detection"
+    },
+    {
+      "path": "/media/amr-lowlight-poster.jpg",
+      "kind": "image",
+      "alt": "Low-light following and fall demonstration."
+    },
+    {
+      "path": "/media/amr-cad.png",
+      "kind": "image",
+      "alt": "Mechanical CAD model of the assistive mobile robot."
+    },
+    {
+      "path": "/media/amr-prototype.png",
+      "kind": "image",
+      "alt": "Front view of the assembled assistive mobile robot."
+    },
+    {
+      "path": "/media/amr-prototype-closeup.png",
+      "kind": "image",
+      "alt": "RGB-D camera, laptop and control hardware of the assistive robot."
+    },
+    {
+      "path": "/media/amr-research-standee.pdf",
+      "kind": "document",
+      "alt": "University Research Project Standee"
+    },
+    {
+      "path": "/media/amr-standee-preview.png",
+      "kind": "image",
+      "alt": "University Research project standee."
+    }
+  ],
+  "presentation": {
+    "coverImage": {
+      "path": "/media/amr-fall-cover.jpg",
+      "alt": "Assistive mobile robot during a simulated fall test."
+    },
+    "hero": "/media/amr-following-cover.png",
+    "facts": [
+      {
+        "label": "Project type",
+        "value": "Research"
+      },
+      {
+        "label": "Team",
+        "value": "3 students"
+      },
+      {
+        "label": "Evaluation",
+        "value": "Completed in Nov 2026"
+      }
+    ],
+    "sections": [
+      {
+        "title": "Project Overview",
+        "paragraphs": [
+          "Developed an assistive mobile robot for person following, object transportation and fall monitoring on flat indoor floors. Completed the University Research project evaluation in November 2026."
+        ]
+      },
+      {
+        "title": "My Contributions",
+        "bullets": [
+          "Led the project and collaborated with the other two team members on the Python person-following software.",
+          "Planned data collection and trained YOLO and GRU models for fall detection.",
+          "Handled system wiring and connected the prototype’s electrical and control components."
+        ]
+      },
+      {
+        "title": "System Architecture",
+        "diagram": "amr",
+        "paragraphs": [
+          "The Orbbec Astra Pro captures RGB and depth images. Python software on the laptop processes these images to track the selected person, estimate distance and monitor falls. It sends motion commands to an Arduino Mega 2560 through a Serial connection; the Arduino drives the motors through BTS7960 modules."
+        ]
+      },
+      {
+        "title": "Technical Implementation",
+        "bullets": [
+          "Person following: YOLO11n and DeepSORT track the selected person, while RGB-D measurements guide following distance and obstacle response.",
+          "Fall detection: MediaPipe pose landmarks and temporal checks support fall recognition. YOLO and GRU models were trained as part of the detection workflow.",
+          "Motion control and fall response: Arduino Mega 2560 and BTS7960 drivers control the mobile base. When a fall is detected, the system stops robot movement, sounds a speaker warning and sends a Zalo alert to a designated family contact."
+        ]
+      },
+      {
+        "title": "Demonstrations",
+        "paragraphs": [
+          "Indoor prototype demonstrations of obstacle avoidance and person following with simulated fall detection in low light."
+        ],
+        "videos": [
+          {
+            "src": "/media/amr-obstacle-1_2x.mp4",
+            "poster": "/media/amr-obstacle-poster.jpg",
+            "title": "Obstacle Avoidance",
+            "description": "Obstacle-avoidance demonstration in an indoor test area."
+          },
+          {
+            "src": "/media/amr-fall-lowlight-18s.mp4",
+            "poster": "/media/amr-lowlight-poster.jpg",
+            "title": "Low-Light Following and Fall Detection",
+            "description": "Low-light person-following and simulated fall-detection demonstration."
+          }
+        ]
+      },
+      {
+        "title": "Engineering Challenges",
+        "bullets": [
+          "Occlusion and fast changes of direction can interrupt tracking. Target reacquisition helps resume following after the person returns to view.",
+          "The depth camera can miss low or small obstacles. Improved sensing coverage remains a development priority."
+        ]
+      },
+      {
+        "title": "Prototype and Testing",
+        "paragraphs": [
+          "Built and tested the prototype indoors for person following, obstacle avoidance, target reacquisition and fall-response alerts. The prototype transported approximately 5–7 kg during demonstrations on flat indoor floors."
+        ],
+        "media": "/media/amr-cad.png",
+        "caption": "SolidWorks Design Model",
+        "gallery": [
+          {
+            "path": "/media/amr-prototype.png",
+            "caption": "AMR Prototype — Front View"
+          },
+          {
+            "path": "/media/amr-prototype-closeup.png",
+            "caption": "RGB-D Camera and Control Hardware"
+          }
+        ]
+      },
+      {
+        "title": "Research Standee",
+        "document": {
+          "path": "/media/amr-research-standee.pdf",
+          "preview": "/media/amr-standee-preview.png",
+          "title": "University Research Project Standee"
+        }
+      },
+      {
+        "title": "Results and Next Steps",
+        "bullets": [
+          "Demonstrated indoor person following, obstacle avoidance, object transportation and fall-response alerts.",
+          "Broader trials are needed to characterize detection reliability, stopping distance and behavior across different indoor conditions.",
+          "Next steps include wheel-speed feedback, improved low-obstacle sensing, LiDAR integration and migration to ROS 2."
+        ]
+      }
+    ],
+    "heroCaption": "Assistive Mobile Robot"
+  },
+  "publicationEligibility": "approved"
+}

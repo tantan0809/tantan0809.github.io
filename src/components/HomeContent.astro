@@ -1,0 +1,42 @@
+---
+import type { PublicProfile } from '../lib/profile-schema.ts';
+import type { ProjectCardData } from '../lib/ui.ts';
+import Container from './Container.astro';
+import Button from './Button.astro';
+import CvDownloads from './CvDownloads.astro';
+import ProjectGrid from './ProjectGrid.astro';
+import SectionHeading from './SectionHeading.astro';
+import SkillCard from './SkillCard.astro';
+import ExperienceItem from './ExperienceItem.astro';
+import { withBase } from '../lib/paths.ts';
+import { localMedia } from '../lib/ui.ts';
+interface Props { profile?: PublicProfile; projects: ProjectCardData[]; }
+const { profile, projects } = Astro.props;
+---
+<Container>
+  <section class:list={['personal-hero', { 'has-image': !!profile?.image }]}>
+    <div><h1 class="font-bold">{profile?.displayName ?? 'Engineering Portfolio'}<span aria-hidden="true">.</span></h1>
+      {profile?.professionalTitle && !profile.interests.length && <p class="professional-title">{profile.professionalTitle}</p>}
+      <p class="personal-tagline">{profile?.tagline ?? 'Where software meets the physical.'}</p>
+      {profile?.biography[0] && <p class="hero-biography">{profile.biography[0]}</p>}
+      {!!profile?.interests.length && <ul class="hero-focus" aria-label="Engineering focus">{profile.interests.slice(0,4).map(interest => <li>{interest}</li>)}</ul>}
+      <div class="hero-actions">
+        <Button href="/projects/">Explore Projects</Button>
+        {(profile?.cv || profile?.cvDownloads?.length) && <div class="hero-cv" role="group" aria-label="CV downloads">
+          {profile?.cv && <Button href={profile.cv} variant="secondary">Download CV</Button>}
+          <CvDownloads files={profile?.cvDownloads} />
+        </div>}
+        {!!(profile?.links.length || profile?.email) && <div class="hero-contact-links" role="group" aria-label="Contact links">
+          {profile?.links.map(link => <a class="hero-profile-link" href={link.url}>{link.label}</a>)}
+          {profile?.email && <a class="hero-profile-link" href={'mailto:' + profile.email}>Email</a>}
+        </div>}
+      </div>
+    </div>
+    {profile?.image && <img class="profile-image" src={localMedia(withBase(profile.image.path.slice(1), import.meta.env.BASE_URL))} alt={profile.image.alt} width="480" height="480" />}
+  </section>
+  <section class="home-section" id="featured" data-project-count={projects.length}><SectionHeading title="Featured Projects" /><ProjectGrid projects={projects} emptyTitle="No projects published yet" emptyDescription="Engineering case studies will appear here once their content is approved." /></section>
+  {!!profile?.experience.length && <section class="home-section"><SectionHeading title="Professional Experience" /><div class="timeline">{profile.experience.map(item => <ExperienceItem {...item} />)}</div></section>}
+  {!!profile?.expertise.length && <section class="home-section"><SectionHeading title="Technical Expertise" /><div class="skill-grid">{profile.expertise.map(item => <SkillCard {...item} />)}</div></section>}
+  {!!profile?.achievements.length && <section class="home-section"><SectionHeading title="Research & Achievements" /><ul class="home-achievements">{profile.achievements.map(item => <li><h3>{item.title}{item.context && <span> — {item.context}</span>}</h3></li>)}</ul></section>}
+  {!!(profile?.email || profile?.links.length) && <section class="home-section home-contact"><h2>Contact</h2><Button href="/about/#contact" variant="secondary">Get in touch</Button></section>}
+</Container>
