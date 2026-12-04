@@ -44,5 +44,26 @@ const imagePath = image ? withBase(image.slice(1), import.meta.env.BASE_URL) : u
     <main id="main" tabindex="-1"><slot /></main>
     <Footer title={brand} note={footerNote} />
     <script src="../lib/ui-client.ts"></script>
+    {publicContent && <script is:inline>
+      (() => {
+        if (location.hostname !== 'tantan0809.github.io') return;
+        try {
+          const url = new URL(location.href);
+          const setting = url.searchParams.get('analytics');
+          if (setting === 'off' || setting === 'on') {
+            if (setting === 'off') localStorage.setItem('portfolio-analytics-exclude', 'true');
+            else localStorage.removeItem('portfolio-analytics-exclude');
+            url.searchParams.delete('analytics');
+            history.replaceState(history.state, '', url);
+          }
+          if (localStorage.getItem('portfolio-analytics-exclude') === 'true') return;
+        } catch {}
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', JSON.stringify({ token: '651acec278ee4fc19b55389a76ebced9' }));
+        document.body.appendChild(beacon);
+      })();
+    </script>}
   </body>
 </html>
