@@ -57,3 +57,10 @@
   .hero-contact-links { width: 100%; }
   .personal-hero.has-image { row-gap: 1rem; }
 }
+
+.contact-details{margin:0;max-width:42rem;border-top:1px solid var(--rule)}
+.contact-details>div{display:grid;grid-template-columns:minmax(7rem,10rem) minmax(0,1fr);gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+.contact-details dt{color:var(--muted);font-weight:500}
+.contact-details dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.contact-cv{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+@media(max-width:30rem){.contact-details>div{grid-template-columns:1fr;gap:.15rem}.contact-cv .button{width:100%;justify-content:center}}

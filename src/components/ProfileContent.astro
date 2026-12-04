@@ -19,5 +19,18 @@ const { profile, section } = Astro.props;
   {profile ? <div class:list={['about-intro', { 'has-image': !!profile.image }]}><div><h2>{profile.displayName}</h2>{profile.professionalTitle && <p class="lead">{profile.professionalTitle}</p>}{profile.biography.map(p => <p>{p}</p>)}</div>{profile.image && <img class="profile-image" src={localMedia(withBase(profile.image.path.slice(1), import.meta.env.BASE_URL))} alt={profile.image.alt} width="480" height="480" />}</div> : <EmptyState title="Profile not published" description="Biography and personal information are awaiting publication approval." />}
   {!!profile?.interests.length && <section class="page-section"><h2>Engineering interests</h2><ul>{profile.interests.map(item => <li>{item}</li>)}</ul></section>}
   {!!profile?.expertise.length && <section class="page-section"><h2>Technical expertise</h2><div class="skill-grid">{profile.expertise.map(item => <SkillCard {...item} />)}</div></section>}
-  <section class="page-section contact-section" id="contact"><h2>Contact</h2>{profile?.email || profile?.links.length || profile?.cv || profile?.cvDownloads?.length ? <div class="contact-links">{profile.cv && <Button href={profile.cv}>Download CV</Button>}<CvDownloads files={profile.cvDownloads} />{profile.email && <a href={'mailto:' + profile.email}>{profile.email}</a>}{profile.links.map(link => <a href={link.url}>{link.label}</a>)}</div> : <p class="muted">Contact information and a CV have not been published.</p>}</section>
+  <section class="page-section contact-section" id="contact">
+    <h2>Contact</h2>
+    {profile?.email || profile?.phone || profile?.links.length || profile?.cv || profile?.cvDownloads?.length ? <>
+      <dl class="contact-details">
+        {profile.email && <div><dt>Email</dt><dd><a href={'mailto:' + profile.email}>{profile.email}</a></dd></div>}
+        {profile.phone && <div><dt>Phone</dt><dd><a href={'tel:' + profile.phone}>{profile.phone}</a></dd></div>}
+        {profile.links.map(link => <div><dt>{link.label}</dt><dd><a href={link.url}>{link.label === 'GitHub' ? 'github.com/tantan0809' : link.label === 'LinkedIn' ? 'linkedin.com/in/tan-bui-duc-887579209' : link.url}</a></dd></div>)}
+      </dl>
+      {(profile.cv || profile.cvDownloads?.length) && <div class="contact-cv">
+        {profile.cv && <Button href={profile.cv}>Download CV</Button>}
+        <CvDownloads files={profile.cvDownloads} />
+      </div>}
+    </> : <p class="muted">Contact information and a CV have not been published.</p>}
+  </section>
 </div>}

@@ -15,6 +15,7 @@ export const profileSchema = z.object({
   cvDownloads: z.array(z.object({ language: z.enum(['en', 'vi']), path: publicMediaPath.refine(p => p.endsWith('.pdf')) }).strict()).max(2).optional(),
   links: z.array(z.object({ label: text, url: external }).strict()).default([]),
   email: z.email().refine(v => !/[\r\n?&#]/.test(v)).optional(),
+  phone: z.string().regex(/^\+?[0-9]{7,15}$/).optional(),
 }).strict();
 export type PublicProfile = z.infer<typeof profileSchema>;
 export const profileReleaseSchema = z.discriminatedUnion('publicationEligibility', [
