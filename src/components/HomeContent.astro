@@ -3,7 +3,6 @@ import type { PublicProfile } from '../lib/profile-schema.ts';
 import type { ProjectCardData } from '../lib/ui.ts';
 import Container from './Container.astro';
 import Button from './Button.astro';
-import CvDownloads from './CvDownloads.astro';
 import ProjectGrid from './ProjectGrid.astro';
 import SectionHeading from './SectionHeading.astro';
 import SkillCard from './SkillCard.astro';
@@ -22,14 +21,6 @@ const { profile, projects } = Astro.props;
       {!!profile?.interests.length && <ul class="hero-focus" aria-label="Engineering focus">{profile.interests.slice(0,4).map(interest => <li>{interest}</li>)}</ul>}
       <div class="hero-actions">
         <Button href="/projects/">Explore Projects</Button>
-        {(profile?.cv || profile?.cvDownloads?.length) && <div class="hero-cv" role="group" aria-label="CV downloads">
-          {profile?.cv && <Button href={profile.cv} variant="secondary">Download CV</Button>}
-          <CvDownloads files={profile?.cvDownloads} />
-        </div>}
-        {!!(profile?.links.length || profile?.email) && <div class="hero-contact-links" role="group" aria-label="Contact links">
-          {profile?.links.map(link => <a class="hero-profile-link" href={link.url}>{link.label}</a>)}
-          {profile?.email && <a class="hero-profile-link" href={'mailto:' + profile.email}>Email</a>}
-        </div>}
       </div>
     </div>
     {profile?.image && <img class="profile-image" src={localMedia(withBase(profile.image.path.slice(1), import.meta.env.BASE_URL))} alt={profile.image.alt} width="480" height="480" />}
